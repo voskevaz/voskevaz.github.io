@@ -390,7 +390,7 @@ body.lock{overflow:hidden}
       <div class="stp on" data-s="1">
         <h3>Մուտքագրիր տոմսի կոդը</h3>
         <p class="s">Կոդը տպված է Ոսկե տոմսի վրա՝ QR-ի կողքին։</p>
-        <div class="field" id="fc"><input class="inp code" id="code" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OT-XXXXXX" aria-label="Տոմսի կոդ"><div class="ferr">Այդ կոդը չի գտնվել։ Ստուգիր տոմսի վրայի կոդը։</div></div>
+        <div class="field" id="fc"><input class="inp code" id="code" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OT-XXXXXX" aria-label="Տոմսի կոդ"><div class="ferr" id="cerr">Այդ կոդը չի գտնվել։ Ստուգիր տոմսի վրայի կոդը։</div></div>
         <button class="go" id="n1">Շարունակել</button>
       </div>
       <div class="stp" data-s="2">
@@ -480,8 +480,19 @@ async function sha16(s){ const b = await crypto.subtle.digest("SHA-256", new Tex
 let CODE = "";
 $("code").addEventListener("input", () => $("fc").classList.remove("bad"));
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") $("n1").click(); });
-$("n1").onclick = async () => { const c = fmt($("code").value);
-  if (!H.has(await sha16(c))) { $("fc").classList.add("bad"); return; }
+const ERR_NF = "Այդ կոդը չի գտնվել։ Ստուգիր տոմսի վրայի կոդը։";
+const ERR_USED = "Այս կոդով արդեն գրանցվել են։ Մեկ տոմսը գործում է միայն մեկ անգամ։";
+function codeErr(m){ $("cerr").textContent = m; $("fc").classList.add("bad"); }
+$("n1").onclick = async () => { const c = fmt($("code").value), b = $("n1");
+  if (!H.has(await sha16(c))) return codeErr(ERR_NF);
+  if (/^https:/.test(ENDPOINT)) {
+    b.disabled = true; b.textContent = "Ստուգվում է…";
+    try { const j = await (await fetch(`${ENDPOINT}?check=${encodeURIComponent(c)}`)).json();
+      if (j.status === "used") { b.disabled = false; b.textContent = "Շարունակել"; return codeErr(ERR_USED); }
+      if (j.status === "invalid") { b.disabled = false; b.textContent = "Շարունակել"; return codeErr(ERR_NF); }
+    } catch (_) {}   // կապի խնդրի դեպքում շարունակում ենք, վերջնական ստուգումը սերվերում է
+    b.disabled = false; b.textContent = "Շարունակել";
+  }
   CODE = c; $("code").value = c; go(2); };
 
 /* step 2: calendar + slots */
@@ -545,8 +556,8 @@ $("send").onclick = async () => {
       body: JSON.stringify({ code: CODE, first, last, phone, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
     const j = await r.json();
     if (j.ok) { $("okC").textContent = CODE; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00`; go(4); }
-    else if (j.error === "used") $("merr").textContent = "Այս կոդն արդեն գրանցված է։ Եթե դա դու չես արել, զանգիր մեզ՝ +374 99 55 09 70։";
-    else if (j.error === "invalid") { go(1); $("fc").classList.add("bad"); }
+    else if (j.error === "used") { go(1); codeErr(ERR_USED + " Եթե դա դու չես արել, զանգիր՝ +374 99 55 09 70։"); }
+    else if (j.error === "invalid") { go(1); codeErr(ERR_NF); }
     else if (j.error === "date") { $("merr").textContent = "Ընտրված օրը կամ ժամը հասանելի չէ։ Ընտրիր ուրիշը։"; }
     else if (j.error === "full") { FULL.add(`${HOUR}:00`); FULL_FOR = iso(DAY); HOUR = null; drawSlots(); go(2);
       $("slerr").textContent = "Այդ ժամն արդեն լրացվեց։ Ընտրիր այլ ժամ։"; }
