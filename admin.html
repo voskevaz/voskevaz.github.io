@@ -54,7 +54,10 @@ tr.used td{color:var(--ink-2)}
 .msg.err{color:var(--bad)}
 .gate{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
 .gate h2{font:400 32px/1.1 var(--serif);margin:0 0 8px;color:var(--plum)}
-.gate input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:14px 0;background:#fff}
+.gate input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:14px 0 0;background:#fff}
+.gate button{margin-top:18px}
+.gate p.e{color:var(--bad)}
+.gate input+input{margin-top:10px}
 .gate button{width:100%;height:50px;border:0;border-radius:30px;background:var(--plum-2);color:#f6ead6;font-weight:500;cursor:pointer}
 .upd{font-size:12px;color:var(--ink-2);margin-left:auto}
 @media (max-width:760px){
@@ -87,22 +90,37 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`
 const TODAY = ymd(new Date());
 const nice = s => { const [y,m,d] = s.split("-").map(Number); const dt = new Date(y,m-1,d); return `${d} ${MON[m-1]}, ${WD[dt.getDay()]}`; };
 
-let KEY = new URLSearchParams(location.hash.slice(1)).get("k") || "";
-try { if (KEY) localStorage.setItem("ot_key", KEY); else KEY = localStorage.getItem("ot_key") || ""; } catch (_) {}
+let TOKEN = "", USER = "";
+try { TOKEN = localStorage.getItem("ot_tok") || ""; USER = localStorage.getItem("ot_user") || ""; } catch (_) {}
+if (location.hash) history.replaceState(null, "", location.pathname);
 let ROWS = [], VIEW = "today", Q = "", DAY = "", updated = null;
+const post = o => fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(o) }).then(r => r.json());
+function save(){ try { if (TOKEN) { localStorage.setItem("ot_tok", TOKEN); localStorage.setItem("ot_user", USER); } else { localStorage.removeItem("ot_tok"); localStorage.removeItem("ot_user"); } } catch (_) {} }
 
-function gate(msg){
-  $("#app").innerHTML = `<form class="gate" id="g"><h2>Մուտք</h2><p>${msg || "Մուտքագրիր ադմին բանալին։"}</p>
-    <input id="k" type="password" autocomplete="off" placeholder="Բանալի" aria-label="Ադմին բանալի"><button>Մտնել</button></form>`;
-  $("#g").onsubmit = e => { e.preventDefault(); KEY = $("#k").value.trim(); try { localStorage.setItem("ot_key", KEY); } catch (_) {} load(); };
+function gate(msg, err){
+  TOKEN = ""; save();
+  $("#app").innerHTML = `<form class="gate" id="g" autocomplete="on"><h2>Մուտք</h2><p class="${err ? "e" : ""}">${msg || "Մուտքագրիր լոգինը և գաղտնաբառը։"}</p>
+    <input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Լոգին" aria-label="Լոգին" required>
+    <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Գաղտնաբառ" aria-label="Գաղտնաբառ" required>
+    <button id="gb">Մտնել</button></form>`;
+  $("#u").focus();
+  $("#g").onsubmit = async e => {
+    e.preventDefault(); const b = $("#gb"); b.disabled = true; b.textContent = "Ստուգվում է…";
+    try {
+      const j = await post({ action:"login", user: $("#u").value.trim(), pass: $("#p").value });
+      if (j.ok) { TOKEN = j.token; USER = j.user; save(); load(); }
+      else gate(j.error === "locked" ? "Չափազանց շատ սխալ փորձ։ Փորձիր 15 րոպեից։" : "Լոգինը կամ գաղտնաբառը սխալ է։", true);
+    } catch (_) { gate("Չհաջողվեց կապվել սերվերի հետ։", true); }
+  };
 }
+function logout(){ TOKEN = ""; USER = ""; ROWS = []; save(); gate("Դուրս եկար։"); }
 
 async function load(){
-  if (!KEY) return gate();
+  if (!TOKEN) return gate();
   try {
-    const r = await fetch(`${ENDPOINT}?admin=${encodeURIComponent(KEY)}`); const j = await r.json();
-    if (!j.ok) { try { localStorage.removeItem("ot_key"); } catch (_) {} return gate("Բանալին սխալ է։"); }
-    ROWS = j.rows; updated = new Date(); draw();
+    const r = await fetch(`${ENDPOINT}?t=${encodeURIComponent(TOKEN)}`); const j = await r.json();
+    if (!j.ok) return gate("Մուտքի ժամկետն ավարտվել է։ Մուտք գործիր նորից։");
+    ROWS = j.rows; USER = j.user || USER; updated = new Date(); draw();
   } catch (_) { if (!ROWS.length) $("#app").innerHTML = `<p class="msg err">Չհաջողվեց կապվել սերվերի հետ։ Թարմացրու էջը։</p>`; }
 }
 
@@ -145,6 +163,7 @@ function draw(){
       <input type="search" id="q" value="${esc(Q)}" placeholder="Որոնել՝ կոդ, անուն, հեռախոս" aria-label="Որոնում">
       <button class="btn" id="rf">Թարմացնել</button>
       <button class="btn" id="csv">CSV</button>
+      <button class="btn" id="lo">Դուրս գալ (${esc(USER)})</button>
       <span class="upd">Թարմացվել է ${updated ? pad(updated.getHours())+":"+pad(updated.getMinutes()) : ""} · ինքնաշխատ՝ ամեն րոպե</span>
     </div>${body}`;
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { VIEW = b.dataset.v; DAY = ""; draw(); });
@@ -152,6 +171,7 @@ function draw(){
   $("#q").oninput = e => { Q = e.target.value; const p = e.target.selectionStart; draw(); const n = $("#q"); n.focus(); n.setSelectionRange(p,p); };
   $("#rf").onclick = load;
   $("#csv").onclick = csv;
+  $("#lo").onclick = logout;
   document.querySelectorAll(".act").forEach(b => b.onclick = () => redeem(b));
 }
 
@@ -160,8 +180,8 @@ async function redeem(b){
   if (undo && !confirm(`Չեղարկե՞լ ${code} կոդի օգտագործումը`)) return;
   b.disabled = true; b.textContent = "…";
   try {
-    const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"redeem", key: KEY, code, undo }) });
-    const j = await r.json();
+    const j = await post({ action:"redeem", token: TOKEN, code, undo });
+    if (!j.ok && j.error === "auth") return gate("Մուտքի ժամկետն ավարտվել է։ Մուտք գործիր նորից։");
     if (!j.ok) throw 0;
     const row = ROWS.find(x => x.code === code); if (row) row.used = j.used || "";
     draw();
@@ -178,7 +198,7 @@ function csv(){
 }
 
 load();
-setInterval(() => { if (KEY && document.visibilityState === "visible" && !document.activeElement?.matches("input")) load(); }, 60000);
+setInterval(() => { if (TOKEN && document.visibilityState === "visible" && !document.activeElement?.matches("input")) load(); }, 60000);
 </script>
 </body>
 </html>
