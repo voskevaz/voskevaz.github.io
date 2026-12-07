@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ոսկե տոմս · Voskevaz Winery</title>
+<meta name="description" content="Ոսկեվազի Ոսկե տոմս. 50% զեղչ ամրոցում մինչև 2 անձի համար։ Գրանցիր տոմսդ մինչև փետրվարի 28-ը։">
+<meta name="theme-color" content="#f6eedf">
+<style>
+@font-face{font-family:"Barak";src:url(assets/fonts/barak.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{
+  --paper:#f6eedf; --paper-2:#ebdfc8; --ink:#2b2219; --ink-2:#62564c; --line:rgba(43,34,25,.16);
+  --plum:#4a1f3a; --plum-2:#2b1022; --sand:#e6be8a; --ochre:#c48a3a; --gold:#9c6a22; --gold-l:#e6be8a;
+  --serif:"Barak",Georgia,serif;
+  --sans:"Mont",system-ui,sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.38;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(246,238,223,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;padding:0 var(--pad)}
+.hdr nav{display:flex;gap:clamp(18px,2.6vw,40px)}
+.hdr nav a{font:500 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);position:relative;padding:6px 0}
+.hdr nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s ease}
+.hdr nav a:hover{color:var(--ink)} .hdr nav a:hover:after{right:0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;justify-self:center}
+.brand img{height:54px;width:auto}
+.brand span{font:500 12px/1.4 var(--sans);letter-spacing:.36em;color:var(--plum)}
+.hdr .cta-s{justify-self:end;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  padding:14px 26px;border:1px solid var(--ink);border-radius:40px;transition:.3s}
+.hdr .cta-s:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:1px solid var(--line);min-height:calc(100vh - 84px - 92px)}
+.hero-l{padding:clamp(40px,5vw,72px) var(--pad);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font:400 clamp(120px,min(13vw,21vh),210px)/.9 var(--serif);margin:18px 0 16px;letter-spacing:-.01em;color:var(--ink)}
+.hero h1 em{display:block;font:inherit;color:var(--gold);margin:0}
+.hero .sub{font:300 clamp(20px,2vw,28px)/1.3 var(--sans);letter-spacing:.04em;margin:0 0 24px;color:var(--plum)}
+.hero p.lead{max-width:520px;color:var(--ink-2);margin:0 0 40px}
+.circle{display:inline-flex;align-items:center;gap:22px;text-decoration:none;font:500 17px var(--sans);color:var(--ink)}
+.circle .ring{width:132px;height:132px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.45s cubic-bezier(.2,.7,.2,1)}
+.circle svg{width:56px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.circle:hover .ring{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.circle:hover svg{transform:translateX(10px)}
+.hero-r{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:40px 0;
+  background:radial-gradient(46% 44% at 50% 46%,rgba(230,190,138,.5),rgba(230,190,138,0) 72%)}
+.seal{position:absolute;top:clamp(24px,4vw,52px);left:clamp(24px,4vw,52px);width:208px;height:208px;z-index:2}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.seal text{font:500 10.5px var(--sans);fill:var(--gold-l)}
+.seal .disc{position:absolute;inset:0;border-radius:50%;background:var(--plum);box-shadow:0 18px 40px rgba(43,16,34,.28)}
+.seal .disc:after{content:"";position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(230,190,138,.4)}
+.seal .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.seal .c b{display:block;font:400 54px/1 var(--serif);color:var(--sand)}
+.seal .c small{display:block;margin-top:8px;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#f3e7d3}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.seal svg{animation:none}}
+.stage{position:relative;height:min(68vh,640px);aspect-ratio:440/900}
+.stage img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,35,20,.28));
+  opacity:0;transform:translateY(18px) scale(.98);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.stage img.on{opacity:1;transform:none}
+.wine-cap{position:absolute;bottom:clamp(20px,4vw,44px);left:clamp(24px,4vw,48px)}
+.wine-cap b{display:block;font:500 15px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.wine-cap span{color:var(--ink-2);font-size:15px}
+.next{position:absolute;right:clamp(20px,4vw,48px);top:50%;transform:translateY(-50%);width:96px;height:96px;border-radius:50%;border:1px solid var(--ink);
+  background:rgba(246,238,223,.6);font:400 14px var(--sans);cursor:pointer;color:var(--ink);transition:.3s}
+.next:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- facts strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:26px var(--pad);border-right:1px solid var(--line);display:flex;align-items:baseline;gap:14px}
+.facts div:last-child{border-right:0}
+.facts b{font:400 42px/1 var(--serif);color:var(--plum)}
+.facts span{color:var(--ink-2);font-size:15px}
+
+/* ---------- sections ---------- */
+section{padding:clamp(80px,11vw,160px) var(--pad);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,90px)}
+h2{font:400 clamp(40px,5.4vw,84px)/1.02 var(--serif);margin:18px 0 0}
+.sec-head p{max-width:460px;color:var(--ink-2);margin:0;justify-self:end}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.step{padding:44px 40px 10px 0;border-right:1px solid var(--line);margin-right:40px}
+.step:last-child{border-right:0;margin-right:0}
+.step .n{font:400 64px/1 var(--serif);color:var(--gold)}
+.step h3{font:500 21px/1.35 var(--sans);margin:26px 0 12px}
+.step p{color:var(--ink-2);margin:0}
+
+/* terms */
+.terms-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.ticket{position:relative;aspect-ratio:1.62/1;border-radius:20px;padding:22px;color:var(--plum-2);background:var(--sand);box-shadow:0 30px 60px rgba(67,48,14,.2);transform:rotate(-3deg)}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--paper)}
+.ticket:before{left:-20px}.ticket:after{right:-20px}
+.ticket .in{height:100%;border:1.5px dashed rgba(43,16,34,.4);border-radius:12px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:20px 34px}
+.ticket img{height:min(160px,22vw)}
+.ticket .t1{font:500 10.5px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.ticket .t2{font:400 clamp(44px,4.6vw,72px)/1 var(--serif);margin:14px 0 12px;white-space:nowrap}
+.ticket .t3{font:500 14px/1.5 var(--sans)}
+.ticket .code{position:absolute;right:42px;bottom:28px;font:500 13px/1 var(--sans);letter-spacing:.28em}
+.terms{list-style:none;margin:28px 0 0;padding:0;counter-reset:t}
+.terms li{counter-increment:t;display:grid;grid-template-columns:56px 1fr;padding:20px 0;border-top:1px solid var(--line)}
+.terms li:before{content:counter(t,upper-roman);font:500 15px/2 var(--sans);letter-spacing:.08em;color:var(--gold)}
+.terms li b{font-weight:500}
+
+/* buttons */
+button.go{appearance:none;border:0;cursor:pointer;height:64px;padding:0 44px;border-radius:40px;font:500 15px var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--plum-2);background:var(--ochre);transition:transform .25s,background .25s}
+button.go:hover{transform:translateY(-2px);background:#d29846}
+button.go[disabled]{opacity:.45;cursor:default;transform:none}
+
+/* wines */
+.wines .sec-head{margin-bottom:40px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wine{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.wine:before{content:"";position:absolute;left:50%;top:44%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;
+  background:radial-gradient(rgba(230,190,138,.6),transparent 70%);opacity:0;transition:.6s}
+.wine:hover:before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wine img{position:relative;height:300px;width:auto;margin:0 auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wine:hover img{transform:translateY(-10px)}
+.wine b{display:block;margin-top:26px;font:500 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.wine span{font-size:14px;color:var(--ink-2)}
+
+/* footer */
+footer{background:var(--plum-2);color:rgba(243,231,211,.7);padding:70px var(--pad) 40px;border-top:1px solid rgba(243,231,211,.12)}
+.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
+.ft img{height:120px;margin:0 auto}
+.ft .c{font-size:15px;line-height:2}
+.ft .c b{display:block;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l)}
+.ft .r{text-align:right}
+.ft .soc{display:flex;gap:22px;justify-content:flex-end;margin-top:6px}
+.ft .hrs{color:rgba(243,231,211,.55)}
+.ft a{text-decoration:none;border-bottom:1px solid rgba(229,201,141,.35)}
+.copy{margin-top:50px;padding-top:24px;border-top:1px solid rgba(243,231,211,.12);display:flex;justify-content:space-between;font-size:13px;color:rgba(243,231,211,.45)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.stage img{transition:none;transform:none}.rv{opacity:1}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .row{grid-template-columns:repeat(3,1fr)} .row .wine:nth-child(n+4){display:none}
+}
+@media (max-width:1100px){
+  .terms-wrap{grid-template-columns:1fr}
+  .ticket{max-width:640px;width:100%;margin:0 auto}
+}
+@media (max-width:900px){
+  .hdr{grid-template-columns:auto 1fr;height:72px} .hdr nav{display:none} .brand{justify-self:start} .brand img{height:44px}
+  .hdr .cta-s{padding:12px 18px;font-size:12px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-l{border-right:0;border-bottom:1px solid var(--line)}
+  .hero-r{min-height:0;flex-direction:column;padding:36px 0 28px}
+  .stage{height:420px}
+  .wine-cap{position:static;text-align:center;margin-top:18px}
+  .next{top:44%}
+  .next{width:72px;height:72px}
+  .seal{width:148px;height:148px;top:16px;left:16px} .seal .disc:after{inset:29px} .seal .c b{font-size:38px} .seal .c small{font-size:9px;margin-top:6px} .seal text{font-size:10px}
+  .facts{grid-template-columns:1fr} .facts div{border-right:0;border-bottom:1px solid var(--line);padding:18px var(--pad)}
+  .sec-head{grid-template-columns:1fr;gap:18px} .sec-head p{justify-self:start}
+  .steps{grid-template-columns:1fr} .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:32px 0}
+  .terms-wrap{grid-template-columns:1fr}
+  .ticket{transform:rotate(-2deg);aspect-ratio:auto}
+  .ticket .in{grid-template-columns:1fr;text-align:center;padding:28px 20px 56px} .ticket img{margin:0 auto;height:110px} .ticket .t2{font-size:52px}
+  .ticket .code{left:0;right:0;text-align:center;bottom:30px}
+  .row{grid-template-columns:repeat(2,1fr)} .row .wine:nth-child(n+3){display:none} .wine img{height:240px}
+  .ft{grid-template-columns:1fr;text-align:center} .ft .r{text-align:center} .ft .soc{justify-content:center} .copy{flex-direction:column;gap:8px;text-align:center}
+}
+
+/* hero photo */
+.hero-l.photo{position:relative;color:#f6ead6;background:#1d0d16 var(--img) 74% 45%/cover no-repeat;border-right:0}
+.hero-l.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(29,10,22,.9) 0%,rgba(29,10,22,.66) 55%,rgba(29,10,22,.3) 100%)}
+.hero-l.photo>*{position:relative}
+.hero-l.photo h1{color:#fbf1df} .hero-l.photo h1 em{color:var(--gold-l)} .hero-l.photo .sub{color:var(--gold-l)}
+.hero-l.photo .lead{color:rgba(246,234,214,.82)} .hero-l.photo .eyebrow{color:var(--gold-l)}
+.hero-l.photo .circle{color:#f6ead6} .hero-l.photo .circle .ring{border-color:rgba(246,234,214,.7)}
+.hero-l.photo .circle:hover .ring{background:var(--gold-l);border-color:var(--gold-l);color:var(--plum-2)}
+
+/* cta band */
+.cta-band{background:var(--plum-2);color:#f3e7d3;position:relative;overflow:hidden;border-bottom:0}
+.cta-band .emblem{position:absolute;right:-6%;top:50%;width:min(560px,48vw);transform:translateY(-50%);opacity:.08}
+.cta-in{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cta-band h2{color:#f6ead6} .cta-band .eyebrow{color:var(--gold-l)} .cta-band p{color:rgba(243,231,211,.7);max-width:460px;margin:20px 0 0}
+
+/* modal */
+body.lock{overflow:hidden}
+.ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(24,8,18,.55);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .35s}
+.md{position:relative;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#f7f0e3;color:var(--ink);border-radius:28px;
+  box-shadow:0 40px 120px rgba(20,5,14,.5);transform:translateY(30px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ov.open .md{transform:none}
+.md-top{position:relative;padding:28px 32px 22px;background:var(--plum-2);color:#f3e7d3;border-radius:28px 28px 0 0}
+.md-top .t1{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l)}
+.md-top .t2{font:400 40px/1.1 var(--serif);margin-top:12px;color:#f6ead6}
+.x{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(230,190,138,.5);background:transparent;cursor:pointer;display:grid;place-items:center;color:#f3e7d3}
+.x:hover{background:rgba(255,255,255,.1)}
+.prog{display:flex;gap:8px;margin-top:20px}
+.prog i{flex:1;height:3px;border-radius:3px;background:rgba(246,234,214,.2);overflow:hidden;position:relative}
+.prog i:after{content:"";position:absolute;inset:0;background:var(--gold-l);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.prog i.on:after{transform:none}
+.md-body{padding:30px 32px 32px}
+.stp{display:none;animation:stepIn .45s cubic-bezier(.2,.8,.2,1)}
+.stp.on{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.stp h3{font:500 20px/1.35 var(--sans);margin:0 0 6px}
+.stp .s{color:var(--ink-2);font-size:15px;margin:0 0 22px}
+.lbl{display:block;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.inp{width:100%;height:58px;padding:0 18px;border:1px solid rgba(42,33,37,.22);border-radius:14px;background:#fffaf1;font:400 18px var(--sans);color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(185,138,62,.18)}
+.inp.code{height:72px;text-align:center;font:500 26px var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.field{margin-bottom:18px}
+.field.bad .inp{border-color:#c4533f;box-shadow:0 0 0 4px rgba(196,83,63,.12)}
+.ferr{display:none;color:#b0412e;font-size:14px;margin-top:8px}
+.field.bad .ferr{display:block}
+.cal{border:1px solid rgba(42,33,37,.14);border-radius:18px;padding:14px 14px 10px;background:#fffaf1}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font:500 16px var(--sans)}
+.cal-h button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:20px;color:var(--ink)}
+.cal-h button:hover:not(:disabled){background:rgba(185,138,62,.15)}
+.cal-h button:disabled{opacity:.25;cursor:default}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-g .wd{font:500 11px var(--sans);letter-spacing:.08em;color:var(--ink-2);padding:6px 0}
+.cal-g button{aspect-ratio:1;min-height:40px;border:0;border-radius:12px;background:transparent;font:400 15px var(--sans);color:var(--ink);cursor:pointer;transition:.2s}
+.cal-g button:hover:not(:disabled){background:rgba(185,138,62,.16)}
+.cal-g button:disabled{color:rgba(42,33,37,.22);cursor:default}
+.cal-g button.sel{background:var(--plum-2);color:#f6ead6}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.slots button{height:48px;border:1px solid rgba(42,33,37,.2);border-radius:12px;background:#fffaf1;font:500 15px var(--sans);color:var(--ink);cursor:pointer;transition:.2s}
+.slots button:hover{border-color:var(--gold)}
+.slots button small{display:block;font-size:10px;letter-spacing:.04em;margin-top:-2px}
+.slerr{color:#9b2c2c;font-size:14px;margin:10px 0 0;min-height:0}
+.slots button.sel{background:var(--plum-2);border-color:var(--plum-2);color:#f6ead6}
+.slots-t{margin-top:20px}
+.md .go{width:100%;margin-top:22px;height:60px;padding:0;text-transform:none;letter-spacing:.02em;font-size:16.5px}
+.md-top .t2{padding-right:52px}
+.md .go.dark{background:var(--plum-2);color:#f6ead6}
+.back{display:block;margin:14px auto 0;border:0;background:none;font:500 14px var(--sans);color:var(--ink-2);cursor:pointer;padding:8px}
+.agree2{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin-top:6px;cursor:pointer}
+.agree2 input{margin-top:4px;width:18px;height:18px;accent-color:var(--plum-2);flex:none}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:16px 18px;border-radius:14px;background:rgba(185,138,62,.12);font-size:15px;margin-bottom:20px}
+.sum span{color:var(--ink-2)} .sum b{font-weight:500}
+.merr{color:#b0412e;font-size:14.5px;margin-top:12px;min-height:1px}
+.ok{text-align:center;padding:10px 0}
+.ok .ring2{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--sand)}
+.ok .ring2 svg{width:36px;stroke:var(--plum-2)}
+.ok .cd{display:inline-block;margin:14px 0 6px;padding:10px 20px;border:1px dashed var(--gold);border-radius:30px;font:500 18px var(--sans);letter-spacing:.24em}
+@media (max-width:600px){
+  .ov{padding:0;align-items:end}
+  .md{border-radius:26px 26px 0 0;max-height:94dvh;transform:translateY(100%)}
+  .md-top{border-radius:26px 26px 0 0;padding:24px 22px 18px} .md-body{padding:24px 22px 28px}
+  .md-top .t2{font-size:32px}
+  .cta-in{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <nav aria-label="Գլխավոր">
+      <a href="#how">Ինչպես</a><a href="#terms">Պայմաններ</a><a href="#wines">Գինիներ</a><a href="#contact">Կապ</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Voskevaz Winery"><img src="assets/logo-plum.webp" alt="Voskevaz Winery"><span>VOSKEVAZ<br>WINERY</span></a>
+    <a class="cta-s" href="#register" data-open>Գրանցվել</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-l" id="heroL">
+      <div class="eyebrow rv">Ամանոր 2027 · Since 1932</div>
+      <h1 class="rv">Ոսկե<br><em>տոմս</em></h1>
+      <p class="sub rv">Տոմս դեպի ամրոց</p>
+      <p class="lead rv">Գտա՞ր Ոսկե տոմսը Ոսկեվազի շշի վրա։ Գրանցիր այն, ընտրիր այցիդ օրն ու ժամը և ամրոցում ստացիր 50% զեղչ մինչև երկու անձի համար։</p>
+      <a class="circle rv" href="#register" data-open><span class="ring">Գրանցվել</span><svg viewBox="0 0 56 12" fill="none" stroke="currentColor"><path d="M0 6h54M48 1l6 5-6 5"/></svg></a>
+    </div>
+    <div class="hero-r">
+      <div class="seal" role="img" aria-label="50% զեղչ մինչև 2 անձի համար"><div class="disc"></div>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+        <text><textPath href="#cp" textLength="496" lengthAdjust="spacing">ՈՍԿԵ ՏՈՄՍ • ՄԻՆՉԵՎ 2 ԱՆՁԻ ՀԱՄԱՐ • ԱՄԱՆՈՐ 2027 • </textPath></text></svg>
+        <div class="c"><div><b>50%</b><small>զեղչ</small></div></div></div>
+      <div class="stage" id="stage">
+        <img class="on" src="assets/muscat.webp" alt="Voskevaz Muscat" data-n="Voskevaz Muscat" data-d="Չոր սպիտակ · Vintage 2019">
+        <img src="assets/haghtanak.webp" alt="Voskevaz Haghtanak, Milagh" data-n="Haghtanak, Milagh" data-d="Չոր կարմիր · Vintage 2018">
+        <img src="assets/orange.webp" alt="Voskevaz Orange Wine" data-n="Orange Wine" data-d="Կարասում հնեցված · 2021">
+        <img src="assets/rose.webp" alt="Voskevaz Areni Noir Rosé" data-n="Areni Noir Rosé" data-d="Չոր վարդագույն · 2020">
+        <img src="assets/voskehat.webp" alt="Voskevaz Voskehat" data-n="Voskehat · Karasi" data-d="Vieilles vignes · 2016">
+      </div>
+      <div class="wine-cap"><b id="wn">Voskevaz Muscat</b><span id="wd">Չոր սպիտակ · Vintage 2019</span></div>
+      <button class="next" id="next" aria-label="Հաջորդ գինին">Հաջորդ</button>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><b>50%</b><span>զեղչ ամրոցում</span></div>
+    <div><b>2</b><span>անձի համար</span></div>
+    <div><b>28.02</b><span>գործում է մինչև 2027թ. փետրվարի 28-ը</span></div>
+  </div>
+
+  <section id="how">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Ինչպես է աշխատում</div><h2 class="rv">Երեք քայլ<br>դեպի ամրոց</h2></div>
+      <p class="rv">Ոսկե տոմսը թաքնված է Ոսկեվազի ամանորյա շշերի վրա։ Ամեն տոմս ունի իր եզակի կոդը։</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">I</div><h3>Գտիր Ոսկե տոմսը</h3><p>Ստուգիր Ոսկեվազի շշի պիտակը. Ոսկե տոմսի վրա տպված են QR կոդ և եզակի կոդ։</p></div>
+      <div class="step rv"><div class="n">II</div><h3>Գրանցիր կոդը</h3><p>Սկանավորիր QR-ը, մուտքագրիր տոմսի կոդը, ընտրիր այցի օրն ու ժամը։ Ամեն կոդ գրանցվում է մեկ անգամ։</p></div>
+      <div class="step rv"><div class="n">III</div><h3>Այցելիր ամրոց</h3><p>Եկ ընտրած օրը, ներկայացրու տոմսը և ստացիր 50% զեղչ մինչև երկու անձի համար։</p></div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="terms-wrap">
+      <div class="ticket rv">
+        <div class="in">
+          <img src="assets/logo-plum.webp" alt="">
+          <div><div class="t1">Voskevaz · Ամանոր 2027</div><div class="t2">Ոսկե տոմս</div><div class="t3">50% զեղչ ամրոցում<br>մինչև 2 անձի համար</div></div>
+        </div>
+        <div class="code">OT-XXXXXX</div>
+      </div>
+      <div>
+        <div class="eyebrow rv">Պայմաններ</div>
+        <h2 class="rv">Ակցիայի<br>կանոնները</h2>
+        <ul class="terms rv">
+          <li><span>Ոսկե տոմսը տալիս է <b>50% զեղչ</b> Ոսկեվազի ամրոցում <b>մինչև 2 անձի</b> համար։</span></li>
+          <li><span>Տոմսը գործում է մինչև <b>2027թ. փետրվարի 28-ը</b> ներառյալ։</span></li>
+          <li><span>Զեղչից օգտվելու համար տոմսը պետք է նախապես գրանցել այս էջում։</span></li>
+          <li><span>Ամեն կոդ գրանցվում է միայն մեկ անգամ։</span></li>
+          <li><span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։ Այցելության ժամանակ ներկայացրու տոմսը։</span></li>
+          <li><span>Զեղչը չի գումարվում այլ ակցիաների հետ և չի փոխարինվում կանխիկով։</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="register">
+    <img class="emblem" src="assets/logo-gold.webp" alt="">
+    <div class="cta-in">
+      <div><div class="eyebrow rv">Գրանցում</div><h2 class="rv">Գտա՞ր Ոսկե տոմսը</h2>
+      <p class="rv">Մուտքագրիր կոդը, ընտրիր օրն ու ժամը, և քեզ սպասում ենք ամրոցում։</p></div>
+      <button class="go rv" data-open>Գրանցել տոմսը</button>
+    </div>
+  </section>
+
+  <section class="wines" id="wines">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Since 1932</div><h2 class="rv">Ոսկեվազի<br>գինիները</h2></div>
+      <p class="rv">Արագածոտնի լանջերից, հայկական տեղական խաղողից և կարասային ավանդույթից։</p>
+    </div>
+    <div class="row">
+      <div class="wine rv"><img src="assets/muscat.webp" alt="Muscat" loading="lazy"><b>Muscat</b><span>Չոր սպիտակ</span></div>
+      <div class="wine rv"><img src="assets/haghtanak.webp" alt="Haghtanak, Milagh" loading="lazy"><b>Haghtanak, Milagh</b><span>Չոր կարմիր</span></div>
+      <div class="wine rv"><img src="assets/orange.webp" alt="Orange Wine" loading="lazy"><b>Orange Wine</b><span>Կարասում հնեցված</span></div>
+      <div class="wine rv"><img src="assets/rose.webp" alt="Areni Noir Rosé" loading="lazy"><b>Areni Noir</b><span>Չոր վարդագույն</span></div>
+      <div class="wine rv"><img src="assets/voskehat.webp" alt="Voskehat" loading="lazy"><b>Voskehat</b><span>Karasi Collection</span></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="ft">
+    <div class="c"><b>Հասցե</b><a href="https://maps.google.com/?q=40.26972,44.29361" target="_blank" rel="noopener">Ոսկեվազ գյուղ, 8-րդ փողոց, 19<br>Արագածոտնի մարզ</a><br><span class="hrs">Ամեն օր՝ 10:00–18:00</span></div>
+    <img src="assets/logo-gold.webp" alt="Voskevaz Winery">
+    <div class="c r"><b>Կապ և ամրագրում</b><a href="tel:+37499550970">+374 99 55 09 70</a><br><a href="mailto:info@voskevaz.am">info@voskevaz.am</a>
+      <div class="soc"><a href="https://www.instagram.com/voskevaz_winery/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/VoskevazWinery/" target="_blank" rel="noopener">Facebook</a></div></div>
+  </div>
+  <div class="copy"><span>© Voskevaz Winery · Since 1932</span><span>Ոսկե տոմս · Ամանոր 2027</span></div>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+    <div class="md-top">
+      <div class="t1">Voskevaz · Ամանոր 2027</div>
+      <div class="t2" id="mdT">Ոսկե տոմսի գրանցում</div>
+      <button class="x" id="x" aria-label="Փակել"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+      <div class="prog" id="prog"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="md-body">
+      <div class="stp on" data-s="1">
+        <h3>Մուտքագրիր տոմսի կոդը</h3>
+        <p class="s">Կոդը տպված է Ոսկե տոմսի վրա՝ QR-ի կողքին։</p>
+        <div class="field" id="fc"><input class="inp code" id="code" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OT-XXXXXX" aria-label="Տոմսի կոդ"><div class="ferr">Այդ կոդը չի գտնվել։ Ստուգիր տոմսի վրայի կոդը։</div></div>
+        <button class="go" id="n1">Շարունակել</button>
+      </div>
+      <div class="stp" data-s="2">
+        <h3>Ընտրիր այցի օրն ու ժամը</h3>
+        <p class="s">Ամեն օր, 10:00-ից 17:00, մինչև փետրվարի 28-ը։ Լրացված ժամերը նշված են մոխրագույնով։</p>
+        <div class="cal"><div class="cal-h"><button id="pm" aria-label="Նախորդ ամիս">‹</button><b id="mt"></b><button id="nm" aria-label="Հաջորդ ամիս">›</button></div><div class="cal-g" id="cg"></div></div>
+        <div class="lbl slots-t">Ժամ</div>
+        <div class="slots" id="sl"></div>
+        <p class="slerr" id="slerr" role="alert"></p>
+        <button class="go" id="n2" disabled>Շարունակել</button>
+        <button class="back" data-back="1">← Հետ</button>
+      </div>
+      <div class="stp" data-s="3">
+        <h3>Քո տվյալները</h3>
+        <p class="s">Այցելության ժամանակ ներկայացրու տոմսը։</p>
+        <div class="sum"><span>Տոմս</span><b id="sC"></b><span>Այց</span><b id="sD"></b></div>
+        <div class="field" id="ff"><label class="lbl" for="first">Անուն</label><input class="inp" id="first" autocomplete="given-name"><div class="ferr">Լրացրու անունը</div></div>
+        <div class="field" id="fl"><label class="lbl" for="last">Ազգանուն</label><input class="inp" id="last" autocomplete="family-name"><div class="ferr">Լրացրու ազգանունը</div></div>
+        <div class="field" id="fp"><label class="lbl" for="phone">Հեռախոս</label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374"><div class="ferr">Նշիր ճիշտ հեռախոսահամար</div></div>
+        <label class="agree2"><input type="checkbox" id="agree"><span>Ծանոթացել եմ պայմաններին և համաձայն եմ, որ իմ տվյալներն օգտագործվեն այս ակցիայի համար։</span></label>
+        <div class="merr" id="merr" role="alert"></div>
+        <button class="go dark" id="send">Հաստատել գրանցումը</button>
+        <button class="back" data-back="2">← Հետ</button>
+      </div>
+      <div class="stp" data-s="4">
+        <div class="ok">
+          <div class="ring2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Տոմսդ գրանցված է</h3>
+          <div class="cd" id="okC"></div>
+          <p class="s" id="okD" style="margin:10px 0 0"></p>
+          <p class="s">Ներկայացրու Ոսկե տոմսը ամրոցում։ Սպասում ենք քեզ։</p>
+          <button class="go" id="fin">Լավ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzelPwQEBRy1fbOfNcC-vDcQDu0OymVdyx173DTz-QMt-xyouxB0vLVEgb4MLtJKRnS/exec";
+const H = new Set("0f0a055ecac32a8e,29a19e3c805663a5,0e65f08d12d0f504,99aee79d80617dd4,7a7125ce85d7d78b,d7016a902375afbc,f830b21cbc9c091d,d459f3bf5be0e91b,595486ad9baa92dc,a1a46e441c1f7f8d,ba35ec518dfa4ec2,039d64880c050ee9,8faf66e65953c63d,1857d0e01a28a4bf,7548aec85b414e18,ff395da36126ad99,f5bb3250662cc6b4,2b71844dcd587659,d9a67eab0a8427ea,62235356af9341e5,c529d7f73f963f0c,45248fcd9ec8e17f,969417e6e9799050,73643f7e918922ec,c3f53d156c81a939,e1dcdb02c0c57be6,2e044fe27ea1f36b,f96ec140a42569b8,a9580ab98ae7767e,b0f8f998406905e0,ac798955fbd2f07f,3c161c098ad29af7,3eb4cb7168e3156d,75b1328e2dfefe25,1c28209549d40bde,28ea80aab841ba0d,a6b6a88e088cf5dd,e79a9ea9593f0df0,630a56f26d28ea2b,1ab0fd84059214a3,5a922c6de34d2d34,a91664c7b2aa4968,6f964cade9870971,c9afbbd7f223578f,ee43352c25a3325e,d561485c2830f865,bbf1de2c2b383a29,433fc6fe27963740,cd99dd5747f4b236,6a2446b6547fe84d,af7808a31e31db1c,6d7a916e7307ecfc,66f94c9dba672096,fa8835316116399c,fb3100adc634f161,14782f59bda32c18,0b12a1439d51e072,279e5b528bec5bb0,7d873022361ebf06,04747fceae0892f6,0f5eeec3d958c0b1,34579eb66487a36f,ea27169c1e7a5d63,52e3819fa70bd238,9b2f57cb3ff10413,3ad914b697239e1a,c593bfc683dff336,6940b5fc52b0c7df,e08eba653ea899e1,2f2e61de55c92220,49087aa4b2703758,926ccb31f0bd7fc7,c8731bbc09a4c00b,b93d7af3878e9a36,ed071b4dd9bd99f4,e78b4e7b2582db3b,2489b468ffdeeac5,77bd7a62592b19d8,e764aeafe5c8c920,62e2b36cf6cd820a,4cebf677d8827887,c007b6e8c47032e8,0c57fb5e398e5d84,f44adec1e24408fd,46b6cbc212a8380e,9393650dba0bf6f1,0dd8ffd47a3dcf2d,c8dbd9e12e029010,9febf929780a893a,0e2a6752cf143f28,5bdb23e0130c9baa,fe03d25702c80e0e,df235b7dd22d6671,fdab63651f2804a5,2c4717c75c0e1621,367474d58191f132,7cf0d1df12774e28,6cf6aead4832f68c,37389fdedf26a7f8,c819bbe58eeacc1a,19797f222afec1f5,1d4e3a9dba52ff85,0e01bb19764d53e2,a3a5245a3eafcdac,c5b3bc8ff4fd523d,0182cec02e2a5680,d9e519801f068973,e24c070fc412f478,8facba30cbbd1f7f,4cf17b17942b0da8,caa84d5ae6c5ad84,5a55e3f02f20d9a7,2f4cd3fb32315d33,c8b9c3e5fb82c96a,686a62e840dc4fdb,dc1b01cf20c50e5e,b62f8e8ad11fd329,4f678d9e69940fa3,634d4d98f9361120,d6504a6be5eed11f,3f8040e566e07dc0,2375d6a9c9884a42,99605ce1810a0e89,e936d7240513fdbf,0d63dc7a7d26f90b,62b0dc7f8a1b1ec9,40a56480751efa90,8bce38d068521896,9a5c32ec507c77d1,83a8ac0ef80f2dd0,e7d96e6370665a33,a9194daabf4c0c39,b53d5ee4cb7f9d4f,b0cdeb801b07998d,edbdd19cb1c3a77b,8332de35fdd8a85e,9cc3d9c8d6917b02,2755716c7b12cca1,055a5ca22bc8c44f,fd5c086a1ebea868,e9683ec819914c3b,4b03329663eed407,1030524b1d473fb3,2408f61263bba961,385a827d560c03a8,a2784038ea45d7cc,a362d35a54ae2bec,7d57eb6163f58da1,612c4824a564bcc9,4ca59c7c565c426e,c1043ee11bb59d53,4deb78f19a88d8bb,4ffa113b328753a0,b50017a478093c21,7025a5cfc3cef4d3,e7491b1072e4af77,ca965fe744e39208,12cb80cc142a0728,33c94cafbbb09644,fb01401bb7cedfff,6e52c7a70d1b9a5b,f4464f6ddaebb55d,9fa9149b038738bb,c660a604eda99074,bed19f7e3e85d66c,77014b83a5319059,7e10ac22df48d16d,44972183f7166600,300bc8c1f146b3fc,fd3af6011b3037d3,d7cc48beb0e3d6b0,c27d392093a10cd2,cf2d960307cda8a6,767002ea32d58aeb,5ea768aaffde6596,41871cb572d4864f,601c8cfb9e6c090d,c36ca080ee0239f6,c523a5b646b63fd2,53ee34b6599f344a,e4a141227f588f45,a9d9aa8837be8b76,fbd5f5ee8ad55f01,e3a13d2a4c61d2ef,2514bb758e3c38b5,05d99bc600e83b10,d9e5499384ecf0b5,2769d550ef0a37af,545b292e4358c65f,08869b1fa9971ac4,bed4480c0adf223a,1bc72b4993d5c33f,c4ad2e50cdb0462b,47138df863ea3a41,5c0ed470181a0f6d,931fb5595617c7a1,48eea808cf859589,c5805964a54539c7,3e9422eab7b2178e,6128ab5914653f8c,684d0fb986df6720,c9e477e4e7305b7e,793887a4260cd9b1,365614ce81d5d98d,6deae06b2846a39a,63f67caea8618009,097b749d6cc10447,977a82fc0bb70f71,ba591695a4d25817,6172a62638d43d22,ef2b878254667c29,6c9d64ae366013ab,1a7f91ea051fa127,ab250e67083c7c86,a06b86df22637e22,dd247dd97c8b753d,5aa85985c173b6cf,cb897fefd423965b,c8d43e5e50fe4892,951be2bd5561c023,0b0c3cfe9ef447d6,65b16bd9cc507a61,3a9b85c73bcf44bb,ca50be7c01d0dbb7,f2c1362810e93515,fe5f5591183b5445,c59f1264be26f7e2,e4db5a86a3102970,80adf72063032e39,ad184e5bc32e2b39,94f65dad34f4b78a,25dfb9b7fa3f638b,c5815b87f7650308,adf7245cb810ff9a,2e04cf182e399260,b5f764807277b110,2fa1c2905c685024,d8d20b451a5c860e,2bc251d73a1ce66d,1dbef083856b3105,3d9d58db0a023b3e,a8abc0ede6fe0224,6b918123025df787,10812cc11251acbb,0ef22e21b3955308,943ec5155822c094,7df104650eb22dfb,3f64b43823b65f35,e25de4c30b89799c,265d53ce4ed9d224,5ae37d8798735f33,9070a1b114fbc40a,637c850b06059599,1a9cc3fa05446e55,eb414dc299421238,4f7438c7620bb094,acb1f63214000fe1,f8b0502c739308d1,0377f68f2e9315ad,0dcbc84422ecad6e,9e3012694546a112,226997373960b6c4,75f77853151d7563,9d1a0e0adc107004,63b2003553213ffb,130a8870d422b896,6d96b8f23d4beff4,534042df161dc2ef,a474cf4d3a4a4d96,eac346e38428db28,3d2eba61f670e8da,9854f0073f75afac,53b790bf408a3a34,260e8fbb5404b9c6,38cce27d3ddceabd,3817cd1e6c22e8c0,4c7961f1a2cf7e4b,ccd6b66eaa6a0da0,caa692fdfdc32b9f,3fcc2302cbc98bff,662daa69dac02aa1,82e1736f65dd041c,65bdf8bbae0ab843,f8942cc1faa85de9,ba94fae28d9dad81,c5fbb6b4535507dd,f7681b306e137195,cc12ef7408560edd,34bbcee1a4c95515,03d2c0e6af60805d,0c75a57e202c53cb,728db1900a54ac6f,87ab7fa9679407ee,8032a00095c87f53,bbeef60c49527d23,1e152230902de6c9,e9e0de852e44e0fa,9e6f98192fdeabd7,5ed3ce100623a800,a5da7d42eb395acf,deb68652c81c3865,afb0f2343e54e9ba,db083d12ba02e002,6bed7c9b79e02fbf,75616a93baf25973,28bcaaf3369b2f1c,36976ee5fafaa5a9,db44091bd8771f5a,9f997e4c45911661,b0ef1b2160d25a77,b735e48ac9298c6f,a7524e9b10438241,3c09695ccaeac60e,40e68bc60105a29f,f15f9b125d2e8419,8a3e58c423400832,1a011420c16f13ae,ada15687d1d9779b,47993949551eb622,b5de6c468c0da7fd,0e1e128516de67db,30038f63e7b2341f,1b765d6e61a638e9,5130a0e94a54acc3,02432d7d06433e5a,9957155b8ef47914,95478869b175b7ae,14e90d6882182eaf,3f311e7bebfd307b,713dfd21f61a8a81,8817cd3a9f46096a,fecb1b59bb393908,84e9bb86e4205176,6acac8032eba0886,f19b3f5fd134b111,b5288595a33961cb,bf35591d5b28c95f,336aa63ddc373338,79e9f186f42b830c,2d23155d34ab4629,ff985713d5791d40,ccd0efc44d4dd01b,7aca31d9ca87c1fb,54297166c37025a1,d027c567a063defe,bccbcbedd000d812,ba6cb30744162ffa,bb09d33273c1e8c9,179030960a9cff09,95ca121f7c5edeaa,77cb4a3e52218167,ee2556a28dd911b8,e17846b53f0795f1,437d62517e280c0f,9dfe92938c152490,74a2d20279d7f678,81293aecf90992da,49c8ca721723b866,1480956ecf8aee6d,1d2e3d3e2bd14c1b,634de23d4d153121,41be56adafeda310,90da4401851c8e58,789c24c81cd05cb0,565b4b3496e72540,065553b6fe21ace4,2daf70b6c6543234,ade0ff20673dabb6,0aae5375f6eaa22b,9705de88e98ad782,657f3d18e03eec95,fc7f8198709c00ea,8fc5652cd2d575a1,4dbc85539890878e,458d3f048116a59a,cac12d3c17fcd9cf,2645bb47dc91346f,93f4db82e9b971f5,7a1f96239509bc8a,95e919d83ea832ec,bd0d9a9ae9ad5eba,726eb75c2236df86,6242cff90bf059ab,fbf8d80ea97b70ac,9d67e7e29847be36,a2476d24916d98ed,e19922f2f52f8f0a,6de601434a71fc1c,c91dbded786f6c74,677bb8089d5e468a,fb42b0f8f34a7fff,24293b9eea52ade7,9d67f792e9281dd5,4bc55bf7c8a20913,b043bcc25061f8aa,6e36ac7ee7d636e8,99608f261b161ba3,2f7403ba8d13c123,b043505dab19c55a,453218a65ce073f5,a40ad42bc4a019c2,6c4c7a005d4fdf06,258cb02a44845464,0d157ced7012293d,9bfd45f8881b5706,f0b03ca476312022,95b96fc124798d35,9d9e275a9af81969,e3e09ee1f4a0b437,a61e864109d8ec8a,116c335c212b8984,5133f8283152a134,07331b2ad73f3e30,4532a3fbb2dec989,dd24fe2a6371911b,b8db24f836a75730,a62ccc29605ef230,9b3b6abb247162db,1513578a1f907ea5,b0f89473e2d226d6,53f9a31476192087,a8624ceb8ae66368,bb4eb27d2d39a756,79fb0a8c6d058ed6,487c702ca136e347,862194cb261a261e,8fea49c8db41b002,63714fbbef60828a,93e414a5c260fe72,fa7b2f85d8f581f7,7510c21ae77db222,b8d667e9df9bcc7d,b8a4bddfa8f0f91b,2000c3dbb10541a1,c04fed76125780b8,f1c558331c2cef08,09fd0499d501e322,aeb7cd14dd00504a,f83a97906a359802,ad13dde628c36906,79cccfd08a7b1d93,89a8e3cc9313894c,8cc8b2bb3a956a4b,fa389cd6db976ccb,ac59f19c965601cd,ce586203bd0d5ff1,d20f02f6e4eee4a3,f89892f7fd4455db,afa0da21af1ada97,79b42a687cd5efc9,fe42bf50f333c274,f8f4e5acd15839b2,62482e6bb0075ef6,75966140add7cec0,63937789c00934c4,828e6108382b8de2,3fd598b12c2aa721,0638620b28e139e5,eda63fc751be1a57,642220f5976dfdbc,5875506b481ee3a5,75393c07a0e6bef5,2d881bcf09be8c32,6a62141622950859,46d56f9b3d9d829f,7f416def078b8b0a,0a321722caf7c8c2,a48f9a80caaa8a9c,ba722d5b1720b653,f7f5c9e3a1ce1de0,f2bc6f8641eb4ce1,557a946494843833,f0f69bbd9a4e60d1,b25ddb1025fe2fcd,7d7065a6424aaea0,0ea77f113e410b63,a769faa25ce7c57d,b4d8603ab9fa6534,371c72c4bc35aa31,a06ddcd36192a08f,db6cb764a0bae7a2,543d703ba8489d6c,5240a4a7aab24529,7f8845ca84db79e3,b7bdee9c95bba1e3,d29610c874b30148,00a3738e0a84a688,d236d4e7b44e8b13,c2d004b9fb45b56e,289455a916391967,349fef674b7929b2,158ca7158eceb31f,378d551b3f0e5d74,0712c0cf9242ff99,38301c18769480ce,1df177994ddd45fc,3e9c6690f0896e79,1372939b304cb493,58c30d64fb64dfb7,87e0309560dbe081,980cf49d62c54eb3,e61ef130462379e5,01f0384c47c3c0e9,7fedb2421425cbf8,118c3605cf5ce6e2,aef6d857271c923f,8276768411b7519b,e00251a94ebf6399,ce0e134966e2f439,9e8f68bcf345f6d0,3b8c1089b01df7b4,78d06df02b82c591,c734ec884645e7d0,fd741117f13e4936,7c332646b5cce8a6,0d513ce0b5b7b8f2,966e972829624aa4,01e9d71b8f76bb84,9110c5e26976f4b1,b53cbf4ddceabbc6,164054bbbc879a2a,ff98d0413f24d9f3,89f21ac3545a5fca,6aa7adf29451352b,9eecce5f2510dce6,2ca0aec9d925616c,c3ddcdbf056962de,4150e531551ccd2a,596923c97078a608,c2779c1ea96be854,0398214cda429778,cb1a97a428b23713,3d42a5d55b0db14e,dc6971729ace194a,22a8275b9ae7d8c5,357a8750f80241f5,3ffbe4671c5c58d7,02e6d2787e169f6d,e74ebf2ff772dbf5,b8286db8a6b6258a,d4f8557e5af00327,a2b8ee5c23e70558,0681e1ed2f4f9a93,cc43406297bf0d38,5d42ba3bf2806720,c6c50585d66fe641,db85c61e32503d37,315603130070a7c5,88427f06ef69961f,6df091b94b5784fa,25bf12637c733815,5c3fc6a5906656d2,23c94b7541c7f506,e852e9b07756dd3a,33da2ed4e723f87d,48363ed23b74da2b,29996b70624aedca,b471975ccd930b92,5e05b6b0919b9ea8,12954bf51faebfd2,cc51ac73dbe22a2b,15061f6ecb03ec5c,2186d2b943f5e5ac,824f77bb4e9fa640,634065f8fd970ce6,d4390fabb4e2e694,bbe20ad0e2a49312,8ba44d004f0c0347,27789bba073eabf8,22a91a9763bfc1e6,d5d03d01dc4e98f1,c9663c704c6f607d,8c92c37e0370ab20,63678214f80c9d4f,402e38b3079fc0f5,f52f46d4d741e11a,3bd9179380475e97,43981a041e3d5f54,3503704fb036f60f,5350ea6bd1c57db6,a4363c8cefb5c33f,f343af671d4fdf82,5f15040977f4683a,cbfacb3b5a57ae37,aea41440f8aebdfe,ad0fc676457e6e34,d34ec6c5891bc1b6,1997d8c0a869c563,041759b983f52fb9,84664af1ddfa2214,1281209d8f2a2805,1eb2d8f13b1e4fe0,1c83161d76c2d118,1ec9e33f2d725866,4475600466c929cd,c1d07111c2375e98,e185dd45e0c3202e,bd3c0b0dd185ec27,975f05c91581317a,5372459097ee81d7,243bd483ea528666,8bd6dcc4eb44b1fd,39be8d180792445b,b7675ebb3f21e5ea,1d5463188660180a,bb192ec673531277,b2bbd04cdae582eb,a896ed179f5ca12e,4db65e5e0351fe81,a69aa839c3bf2f4f,08792262a22868f2,9e87a010e7d6a4f2,31cfe40af96cf04d,eff18343353d9df0,b4a827c1debced3a,2dd371320f6b2ea0,b8246bc68f784e26,e15b169038cd4ee3,d239d2277f805f38,82aab19b7f7fb2c6,b295ea09dd44bed6,ee83c3300f72b413,e464e295b2538ce8,87277691fe8d40da,d8bff38e12a1c1da,8a9ad2847441cd9e,121cdedc4e02149c,d75ebd4032c866bc,56a33a3b4c686507,c0122eb9e515fc61,6e0bc4d317a0f92e,cd6e7d40a9709139,7ed75a5c059811ff,11338ecdd1629a2e,7c732d0a4dc29969,455b2e4f04ce3a57,05deb4a680ce9965,44802eb0440acf94,9b322b81b74b4449,7e14e56881602512,c8cbfe30f3cf2402,7a7bd3ec69994c9c,3d76906092b3a360,d937b130acf96249,afc76619dc333cc5,1d9cb78ecb0b2007,b55b2c29f31eb029,2ad87b4a3296246e,49572e01da7e0620,4a84bdd7ba668ffb,9a81761cce28ad90,cb7958fab2ac4a6c,522b2dabc6e949a8,2ec0bee3236972bf,d916bfe266ad7bd9,e245cd4025845aaf,ac2e8f02aac021fb,1d88597a32f5ac38,678693fa23f32c55,1039a0789021c522,3b88f6cb4e30e94f,5e3ce1e67acfaf88,defffd2796d8a0ce,acae020c48334b36,9b2a9e425bf1e88e,02a03ec1fd6072a6,4735997a79ef2c48,195cf0a3268c6405,d3837fe746c13e71,5237f2d4822bcc5f,4bfa00f837f74fa6,1daac3e38960c921,50f2dc0b716448d8,c9dd0c7bd0ebbf20,816f2b5e14847df5,7b2cf39b349213b2,bbb0789bf6d2c295,c2716da1df8d8350,1b85af89849c408a,629a2cc51287edbc,aa933852a0a791f7,b1e08484b70ce431,4fea8fc02c0002c5,5dce836e3b5077f1,66c63a24e6569942,0886d59d0b996de8,edda7f20d4a9f882,dd0a94d7c12360bd,d0ed40184983ce53,0f10e1fe0f806203,0917bec6b6426c86,7473b9bad05e2f15,b7bd0393cc283d52,3c35b31ee86e4e02,ff0a8d60bdfaee7a,f52804ad221b7faa,45ae40090da680e6,f45d2b74d83c6d09,dfaa96aeb7f79942,c6f82c6f6974dc40,2d27d5aad2edbcaa,dd101e3f408cfe4a,0feac9167ee01910,4ceb1030e8d7b846,9378c2aca8186ce8,758d56a4bbd3810c,0812a47128fbb770,5497baa71341c0af,34e4853ae08f6b48,be89d73ad1ee7c2d,9d83b79dc4c2745a,277d9c4927e9ad22,841b57acd1450c92,406eb3a77120fbce,40648f6860761439,55b09a6265014883,a70e87070fb2cc35,ac8df213936dbcfe,a88184e80aacc776,6b1c9a097d26a21d,0aa7501a1cacaef5,dd4521e1753995f5,f00b6494ccbcd824,7d90b4b8d06295cf,0f413c7e62016ef4,e2d733409b9f2857,af2a6a5de66df76d,a32acdb688a9dfac,d546a6439107a96b,a854d48b3c6e21e5,821ccdba0db2fd7b,f4d94cad8945b0cd,305fc87da57d3f0d,259fa9ec2671a008,209b18d7318caa1b,d9be2896b05e653c,fd063afe375c1872,4623d7c57b73f0c2,55483fa3e10ccb5f,f39c5a1de06ff197,e064a98c034f338d,b771584d4ce66a7a,da8ffabcb7978f1b,627cb6ccd0fb9baf,bc987959075aa7b8,3ee225402c180adf,757f67e3da17405a,718214dc76aeda90,fc87d2931c61e8d3,0f2e1959d3939b24,33803fd7f6b1619b,49912782e288f19c,712ca2c27af77f4b,0c93f0d42101687a,0a16b4bae02f4cda,5bdde836d4242470,4fde36638ff431e3,bc19b526276a36e2,e60af34d102e608c,b4e163090e82d004,82d2ba2728cef6f0,07bfe148b84ab622,2b7ed5b4bbfa36bc,766136e40756f4d0,828662a8b0cccb83,4079160e75d36f4c,ba06389c74381930,86cd8affb4b5f9c4,8ac39e674233d210,f934de88b9aa47ce,4bd3070ecd2e938c,9a991314ed9edcd1,6955e156a8fd448d,19484e813311d7fa,02330b25568f5402,866c825b053341ec,747b451596311787,4137610be6dd89cb,ec5f7a0801546669,64c103c1ecaa35a4,30fe442a3aed4eb6,04d84bddacbcedb3,652531c5196619ba,05a4cbded960e44d,0599fe2582f2aa8e,f68931a391f9d58c,c78714f9ecfb7147,338dc1b2ad6b83e2,d734e331e93ca8c5,f733262760ffcc17,b5025963346a4b8b,824d404a366c0b36,9177a31ee9f6409b,d2a5c988b8a3585b,c55c510109a53672,0a93f4a437b6f359,506612afaaa5a15a,01cd423b3b756cf1,7caec62c885f8df1,97c390ebab5c740f,342a7d8dd06d687e,41765eabf0584ea1,2a148bc7cf1b1862,5355fffccbef8908,1471248a333420ca,ea27711b341c3e6c,651259b2cf3ee881,6d5eb5d4076f4e4e,99bea05c3f83ec76,825f4c20384eb91d,56d27748d6275e72,8307935791a939df,fa27ad459c5c075b,bec7d423d34dd261,64ec76005ea11931,17a10f2af67b596d,2c91e0412af1e441,8075093f0c2f3259,c6120e3195dd4b9a,935f9bb0bd2e9a7e,9d1c0d9789d9e732,c9d430051137c24d,f4401cb2ed42aa4e,211c375a547b816b,454d47dff25edf03,08d063a5cef023cb,7ff0d7f42c6d2709,bf9729c5522c7372,1d23244678adef47,ae5624835149bd73,d3e7933d6aa9a3f5,f8b970346912ac8c,9e54ef504f6a0f78,54b1b19dd646bd3a,fd77fea94bf7332e,01076762bfd49015,0dd7d1c7a5131c9b,b140baadab7fa816,86a75b50152ad134,55af3d63a04aa89c,5554fc2cf1ae0afc,b3d7cf27ef6b5229,c7d19bb51201629c,b2e3394bd30e0250,3914fc9942d2c18d,290919c4e479f60e,63fe0fcb43b6250e,0966512a036a15b8,b9b2b6463b98daf0,1a409e633c4e225b,757f40bdc07179c0,88d1d0c8bad720b7,4f31b93faf9f188a,2719797ae68eacdc,689e90ab76a120df,98ed2297588694ca,2162eaddd1fb1518,dbf993adeb4c944f,411e2dacf5da09e9,0165d693e58c617a,4eae78d828b2fbfc,73fea557f6457eb5,bce2858253d94289,0153e9da0094f764,2998d708683485ec,1d95262a139fca63,b9bfe8aff02ea81c,696e9a172e411dcf,4c2f4aa2b57e7f36,23f39bd8b4bed6fc,c8e5971b2f16d04b,5ce976ef4eefa8a8,5b2192cceec22734,a3905005296d03c4,118106774a129ac0,aa238423087ba3d5,ba4b23f46bb1a004,1b94f5e036786523,6fdb3e38bce4b314,059a1e00359d0204,d5c2aa693ac919d8,9931a5bc014d0c2a,b5eb0194c506786f,4c2204467e25e426,d97c62899eac1398,8e1bd495709c8ece,7f8f6a9756b3162d,af915d10e665aff9,e77a1839e36a924b,5c4964b4b66b9158,1e512ab20b0c51c6,86d74b9cb2386d75,3de0dab21874f6af,da55b5e406cf1aa9,1f628a205b10e481,e9d902e65d615b3d,24f44947f92f158d,d44511befc4e3e00,5507715790a4fc70,d11eed14ad0065b9,c9d4a68101b0ea89,691d3e2977cf3e97,44f6f3068846c1fe,d418ff6a4db43a0d,185da46aeb407aed,1c4eafdc18008383,fb1255f4acac66ae,b8ed0bf5e627c765,0e0a8d7009e919be,df4f9e657978238c,c940e853634e3326,e9ccd2daaa2cd1cf,5b8fe6767f2388e2,58c2e0daa7820718,37c6d676a0be610d,03c565ce06c935ff,96802e160d158a93,f40918030a0f8eb2,2536bf88385ff9cb,21693fb64008d443,5aff6223c531df18,71ff3910b97a02c8,260235ca348a75e3,c36cee3064d76758,61e4a4c204aab68f,8c448e72978c378c,92a78e5185b61baa,ff3fb726703f42c3,fcac19bfec7d5a0a,d40c8d5450d0375c,535753af425ce15c,f78c0c03b1d83069,0231b0f53c639d6a,36bda4cafdd4416a,a5287cce7b205ed9,e7953c2e8bf9960f,2f541eaa72ee39eb,e359dd4c19ce463c,bf94f7480d25e6c7,1a5dd89315b96cbd,da4448e859c3bf09,0e62e264088856c3,adfe7e76220f10e6,d4704b7876c9dba7,d02b6d1e531ed399,9a5d43b486a35785,86d1cb254f89d7d0,709b87a2d0130d6b,081b6b202655ba36,6b270ee3e5159448,edfd01da3c659617,52c9bfe83ed7e847,e8df4accf9239669,fda557df721cff3b,19f2730375338a14,82e1059e3574e499,3d388ba069781278,b7ac30263cb1632d,72b11dae3f2f432c,30413467ae774ac8,265df42699b0bb90,51452337110f4943,708efb0ac35a7c4c,e4f0c38523cb93be,d41434c5909467a5,55e265c72633bd0e,837a5a3854176ac6,0d88a4b782d5446a,87f86236048b697b,610f227387cc9757,99dface40930f12d,410d98422593cd05,c1f60baddb3cca49,b38eb84c476cf02b,034e44736168aae9,44ea284916271830,6babd2039b675925,07277391848f3099,0a5158348c1016bd,581ad1bf66125f86,0e9c3fbcfac87db2,af43768a51175cdc,fc274ebc87eff28b,5e1e4374faaae028,51f1ebe6845b1ced,8f35a1b0806ccb37,01bd6ad93077d624,18efc0d805e374b0,352919d1fe83f5f4,3001c1c0a256a103,79a0e80996a929de,94424d17023c794c,cadbf791c80d52db,dd309b340409607e,4fd80e2ef3696bf4,961ef8e22538a483,f355479e1699027e,eebc558b0c6d95ea,aa937bd8cfff94c4,658524553d71b7e5".split(","));
+const END = new Date(2027, 1, 28);           // վերջին օրը
+const HOURS = [10,11,12,13,14,15,16,17];     // ժամերը
+const CAP = 5;                               // առավելագույնը 5 գրանցում ժամին (ստուգվում է սերվերում)
+let FULL = new Set(), FULL_FOR = "";
+const $ = id => document.getElementById(id);
+
+/* hero photo: assets/castle.jpg — եթե կա, միանում է ավտոմատ */
+(() => { const src = "assets/castle.jpg", im = new Image();
+  im.onload = () => { const h = $("heroL"); h.style.setProperty("--img", `url("${src}")`); h.classList.add("photo"); };
+  im.src = src; })();
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
+
+/* bottles */
+const imgs = [...document.querySelectorAll("#stage img")]; let cur = 0, timer;
+function show(n){ imgs[cur].classList.remove("on"); cur = (n + imgs.length) % imgs.length; imgs[cur].classList.add("on");
+  $("wn").textContent = imgs[cur].dataset.n; $("wd").textContent = imgs[cur].dataset.d; }
+function auto(){ clearInterval(timer); timer = setInterval(() => show(cur + 1), 4500); }
+$("next").onclick = () => { show(cur + 1); auto(); }; auto();
+
+/* modal */
+const ov = $("ov"); let lastFocus;
+function openM(e){ if (e) e.preventDefault(); lastFocus = document.activeElement; ov.classList.add("open"); ov.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock"); setTimeout(() => (step === 1 ? $("code") : ov.querySelector(".stp.on button")).focus(), 350); }
+function closeM(){ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); document.body.classList.remove("lock");
+  if (step === 4) reset(); lastFocus && lastFocus.focus(); }
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", openM));
+$("x").onclick = closeM; $("fin").onclick = closeM;
+ov.addEventListener("click", e => { if (e.target === ov) closeM(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("open")) closeM(); });
+
+let step = 1;
+function go(n){ step = n; ov.querySelectorAll(".stp").forEach(s => s.classList.toggle("on", +s.dataset.s === n));
+  [...$("prog").children].forEach((i, k) => i.classList.toggle("on", k < Math.min(n, 3)));
+  $("prog").style.visibility = n === 4 ? "hidden" : "visible";
+  const f = ov.querySelector(".stp.on input, .stp.on .go"); f && setTimeout(() => f.focus(), 60); }
+ov.querySelectorAll("[data-back]").forEach(b => b.onclick = () => go(+b.dataset.back));
+
+/* step 1: code */
+const norm = s => s.toUpperCase().replace(/[\s-]/g, "").replace(/^OT/, "");
+const fmt = s => "OT-" + norm(s);
+async function sha16(s){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("").slice(0,16); }
+let CODE = "";
+$("code").addEventListener("input", () => $("fc").classList.remove("bad"));
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("n1").click(); });
+$("n1").onclick = async () => { const c = fmt($("code").value);
+  if (!H.has(await sha16(c))) { $("fc").classList.add("bad"); return; }
+  CODE = c; $("code").value = c; go(2); };
+
+/* step 2: calendar + slots */
+const MN = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
+const MNg = ["հունվարի","փետրվարի","մարտի","ապրիլի","մայիսի","հունիսի","հուլիսի","օգոստոսի","սեպտեմբերի","հոկտեմբերի","նոյեմբերի","դեկտեմբերի"];
+const WD = ["Երկ","Երք","Չրք","Հնգ","Ուրբ","Շբթ","Կիր"];
+const today = new Date(); today.setHours(0,0,0,0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1), DAY = null, HOUR = null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const nice = d => `${d.getDate()} ${MNg[d.getMonth()]}, ${WD[(d.getDay()+6)%7]}`;
+function hoursFor(d){ const now = new Date();
+  return HOURS.filter(h => !(d && d.getTime() === today.getTime() && h <= now.getHours())); }
+function drawCal(){
+  $("mt").textContent = `${MN[view.getMonth()]} ${view.getFullYear()}`;
+  $("pm").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+  $("nm").disabled = new Date(view.getFullYear(), view.getMonth()+1, 1) > END;
+  const g = $("cg"); g.innerHTML = WD.map(w => `<div class="wd">${w}</div>`).join("");
+  const off = (view.getDay()+6)%7, days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+  for (let i = 0; i < off; i++) g.insertAdjacentHTML("beforeend","<span></span>");
+  for (let d = 1; d <= days; d++){
+    const dt = new Date(view.getFullYear(), view.getMonth(), d), b = document.createElement("button");
+    b.textContent = d; b.type = "button"; b.setAttribute("aria-label", nice(dt));
+    b.disabled = dt < today || dt > END || !hoursFor(dt).length;
+    if (DAY && dt.getTime() === DAY.getTime()) b.classList.add("sel");
+    b.onclick = () => { DAY = dt; HOUR = null; drawCal(); drawSlots(); loadFull(dt); };
+    g.appendChild(b);
+  }
+}
+/* ամեն օրվա լրացված ժամերը՝ Google Sheet-ից */
+async function loadFull(d){ const k = iso(d); if (!/^https:/.test(ENDPOINT)) return;
+  try { const r = await fetch(`${ENDPOINT}?date=${k}`); const j = await r.json();
+    if (j.ok && DAY && iso(DAY) === k) { FULL = new Set(j.full || []); FULL_FOR = k; drawSlots(); } } catch (_) {} }
+function drawSlots(){ const s = $("sl"); s.innerHTML = ""; const ok = hoursFor(DAY);
+  HOURS.forEach(h => { const b = document.createElement("button"); b.type = "button";
+    const full = DAY && FULL_FOR === iso(DAY) && FULL.has(`${h}:00`);
+    b.innerHTML = full ? `${h}:00<small>լրացված</small>` : `${h}:00`;
+    b.disabled = !DAY || !ok.includes(h) || full; b.style.opacity = b.disabled ? .35 : 1;
+    if (full && HOUR === h) HOUR = null;
+    if (h === HOUR) b.classList.add("sel");
+    b.onclick = () => { HOUR = h; $("slerr").textContent = ""; drawSlots(); }; s.appendChild(b); });
+  $("n2").disabled = !(DAY && HOUR !== null); }
+$("pm").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); drawCal(); };
+$("nm").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); drawCal(); };
+drawCal(); drawSlots();
+$("n2").onclick = () => { $("sC").textContent = CODE; $("sD").textContent = `${nice(DAY)} · ${HOUR}:00`; go(3); };
+
+/* step 3: details + send */
+[["first","ff"],["last","fl"],["phone","fp"]].forEach(([i,f]) => $(i).addEventListener("input", () => $(f).classList.remove("bad")));
+$("send").onclick = async () => {
+  $("merr").textContent = "";
+  const first = $("first").value.trim(), last = $("last").value.trim(), phone = $("phone").value.trim();
+  let ok = true;
+  if (!first) { $("ff").classList.add("bad"); ok = false; }
+  if (!last) { $("fl").classList.add("bad"); ok = false; }
+  if (phone.replace(/\D/g,"").length < 8) { $("fp").classList.add("bad"); ok = false; }
+  if (!ok) return;
+  if (!$("agree").checked) { $("merr").textContent = "Խնդրում ենք համաձայնել պայմաններին։"; return; }
+  const b = $("send"); b.disabled = true; b.textContent = "Ուղարկվում է…";
+  try {
+    const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({ code: CODE, first, last, phone, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
+    const j = await r.json();
+    if (j.ok) { $("okC").textContent = CODE; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00`; go(4); }
+    else if (j.error === "used") $("merr").textContent = "Այս կոդն արդեն գրանցված է։ Եթե դա դու չես արել, զանգիր մեզ՝ +374 99 55 09 70։";
+    else if (j.error === "invalid") { go(1); $("fc").classList.add("bad"); }
+    else if (j.error === "date") { $("merr").textContent = "Ընտրված օրը կամ ժամը հասանելի չէ։ Ընտրիր ուրիշը։"; }
+    else if (j.error === "full") { FULL.add(`${HOUR}:00`); FULL_FOR = iso(DAY); HOUR = null; drawSlots(); go(2);
+      $("slerr").textContent = "Այդ ժամն արդեն լրացվեց։ Ընտրիր այլ ժամ։"; }
+    else if (j.error === "expired") $("merr").textContent = "Ակցիան ավարտվել է։";
+    else throw 0;
+  } catch (_) { $("merr").textContent = "Ինչ-որ բան չստացվեց։ Փորձիր նորից կամ զանգիր՝ +374 99 55 09 70։"; }
+  b.disabled = false; b.textContent = "Հաստատել գրանցումը";
+};
+function reset(){ ["code","first","last","phone"].forEach(i => $(i).value = ""); $("agree").checked = false;
+  CODE = ""; DAY = null; HOUR = null; drawCal(); drawSlots(); go(1); }
+
+/* QR-ով եկողների համար պատուհանը բացվում է ինքնուրույն (?qr կամ #register) */
+if (new URLSearchParams(location.search).has("qr") || location.hash === "#register") openM();
+</script>
+</body>
+</html>

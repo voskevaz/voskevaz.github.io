@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b1022">
+<title>Ոսկե տոմս · Գրանցվողներ</title>
+<style>
+@font-face{font-family:"Barak";src:url(assets/fonts/barak.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--paper:#f6eedf;--paper-2:#ebdfc8;--card:#fffaf1;--ink:#2b2219;--ink-2:#62564c;--line:rgba(43,34,25,.14);
+  --plum:#4a1f3a;--plum-2:#2b1022;--sand:#e6be8a;--ochre:#c48a3a;--gold:#9c6a22;--ok:#3e6b3a;--bad:#9b2c2c;
+  --serif:"Barak",Georgia,serif;--sans:"Mont",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+header{background:var(--plum-2);color:#f3e7d3;padding:26px clamp(16px,4vw,48px) 74px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto}
+.hd small{display:block;font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sand)}
+.hd h1{font:400 clamp(34px,5vw,52px)/1 var(--serif);margin:10px 0 0;color:#f6ead6}
+.hd img{height:64px}
+main{max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-46px 0 22px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(43,16,34,.08)}
+.st b{display:block;font:500 32px/1.1 var(--sans);color:var(--plum);margin-bottom:6px}
+.st span{font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tabs{display:flex;background:var(--paper-2);border-radius:30px;padding:4px}
+.tabs button{border:0;background:none;border-radius:24px;padding:9px 16px;cursor:pointer;font-weight:500;font-size:14px}
+.tabs button.on{background:var(--plum-2);color:#f6ead6}
+.bar input{height:42px;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:0 16px}
+.bar input[type=search]{flex:1;min-width:180px}
+.bar .btn{height:42px;border:1px solid var(--plum-2);background:none;border-radius:24px;padding:0 18px;cursor:pointer;font-weight:500;font-size:14px}
+.bar .btn:hover{background:var(--plum-2);color:#f6ead6}
+.day{margin:22px 0 8px;display:flex;align-items:baseline;gap:12px}
+.day h2{font:500 20px/1.2 var(--sans);margin:0;color:var(--plum)}
+.day span{font-size:13px;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 14px;background:var(--paper-2)}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+td.t{font-weight:500;white-space:nowrap}
+td.c{font-weight:500;letter-spacing:.06em;white-space:nowrap}
+td a{color:inherit}
+tr.used td{color:var(--ink-2)}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pill.w{background:#f3e4c6;color:var(--gold)} .pill.u{background:#e1ead9;color:var(--ok)}
+.act{border:0;border-radius:20px;padding:8px 14px;cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap;background:var(--ochre);color:var(--plum-2)}
+.act.undo{background:none;border:1px solid var(--line);color:var(--ink-2)}
+.act[disabled]{opacity:.5;cursor:default}
+.empty,.msg{text-align:center;padding:50px 20px;color:var(--ink-2)}
+.msg.err{color:var(--bad)}
+.gate{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+.gate h2{font:400 32px/1.1 var(--serif);margin:0 0 8px;color:var(--plum)}
+.gate input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:14px 0;background:#fff}
+.gate button{width:100%;height:50px;border:0;border-radius:30px;background:var(--plum-2);color:#f6ead6;font-weight:500;cursor:pointer}
+.upd{font-size:12px;color:var(--ink-2);margin-left:auto}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  table,thead,tbody,tr,td{display:block} thead{display:none}
+  table{border:0;background:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:14px;display:grid;grid-template-columns:62px 1fr;gap:3px 12px;align-items:start}
+  td{border:0;padding:0}
+  td.t{grid-row:1/5;font:500 20px/1.2 var(--sans);color:var(--plum)}
+  td.n{font-weight:500;grid-column:2} td.p,td.c,td.s{grid-column:2} td.c{font-size:13px}
+  td.a{grid-column:1/-1;margin-top:10px} td.a .act{width:100%;padding:12px}
+  .bar input[type=search]{flex-basis:100%}
+  .hd img{height:48px}
+  .upd{width:100%;margin:0}
+}
+</style>
+</head>
+<body>
+<header><div class="hd"><div><small>Voskevaz · Ամանոր 2027</small><h1>Ոսկե տոմս · Գրանցվողներ</h1></div><img src="assets/logo-gold.webp" alt="Voskevaz Winery"></div></header>
+<main id="app"><p class="msg">Բեռնվում է…</p></main>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzelPwQEBRy1fbOfNcC-vDcQDu0OymVdyx173DTz-QMt-xyouxB0vLVEgb4MLtJKRnS/exec";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["հունվարի","փետրվարի","մարտի","ապրիլի","մայիսի","հունիսի","հուլիսի","օգոստոսի","սեպտեմբերի","հոկտեմբերի","նոյեմբերի","դեկտեմբերի"];
+const WD = ["Կիրակի","Երկուշաբթի","Երեքշաբթի","Չորեքշաբթի","Հինգշաբթի","Ուրբաթ","Շաբաթ"];
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY = ymd(new Date());
+const nice = s => { const [y,m,d] = s.split("-").map(Number); const dt = new Date(y,m-1,d); return `${d} ${MON[m-1]}, ${WD[dt.getDay()]}`; };
+
+let KEY = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+try { if (KEY) localStorage.setItem("ot_key", KEY); else KEY = localStorage.getItem("ot_key") || ""; } catch (_) {}
+let ROWS = [], VIEW = "today", Q = "", DAY = "", updated = null;
+
+function gate(msg){
+  $("#app").innerHTML = `<form class="gate" id="g"><h2>Մուտք</h2><p>${msg || "Մուտքագրիր ադմին բանալին։"}</p>
+    <input id="k" type="password" autocomplete="off" placeholder="Բանալի" aria-label="Ադմին բանալի"><button>Մտնել</button></form>`;
+  $("#g").onsubmit = e => { e.preventDefault(); KEY = $("#k").value.trim(); try { localStorage.setItem("ot_key", KEY); } catch (_) {} load(); };
+}
+
+async function load(){
+  if (!KEY) return gate();
+  try {
+    const r = await fetch(`${ENDPOINT}?admin=${encodeURIComponent(KEY)}`); const j = await r.json();
+    if (!j.ok) { try { localStorage.removeItem("ot_key"); } catch (_) {} return gate("Բանալին սխալ է։"); }
+    ROWS = j.rows; updated = new Date(); draw();
+  } catch (_) { if (!ROWS.length) $("#app").innerHTML = `<p class="msg err">Չհաջողվեց կապվել սերվերի հետ։ Թարմացրու էջը։</p>`; }
+}
+
+function filtered(){
+  let r = ROWS.slice();
+  if (VIEW === "today") r = r.filter(x => x.date === TODAY);
+  else if (VIEW === "next") r = r.filter(x => x.date >= TODAY);
+  else if (VIEW === "day" && DAY) r = r.filter(x => x.date === DAY);
+  if (Q) { const q = Q.toLowerCase().replace(/\s/g,""); r = r.filter(x => (x.code+x.first+x.last+x.phone).toLowerCase().replace(/\s/g,"").includes(q)); }
+  return r.sort((a,b) => (a.date+pad(parseInt(a.time))).localeCompare(b.date+pad(parseInt(b.time))));
+}
+
+function draw(){
+  const today = ROWS.filter(x => x.date === TODAY), used = ROWS.filter(x => x.used);
+  const r = filtered(), groups = {};
+  r.forEach(x => (groups[x.date] = groups[x.date] || []).push(x));
+  const body = Object.keys(groups).length ? Object.keys(groups).map(d => `
+    <div class="day"><h2>${nice(d)}</h2><span>${groups[d].length} գրանցում${d === TODAY ? " · այսօր" : ""}</span></div>
+    <table><thead><tr><th>Ժամ</th><th>Անուն</th><th>Հեռախոս</th><th>Կոդ</th><th>Կարգավիճակ</th><th></th></tr></thead><tbody>
+    ${groups[d].map(x => `<tr class="${x.used ? "used" : ""}">
+      <td class="t">${esc(x.time)}</td><td class="n">${esc(x.first)} ${esc(x.last)}</td>
+      <td class="p"><a href="tel:${esc(x.phone.replace(/\s/g,""))}">${esc(x.phone)}</a></td><td class="c">${esc(x.code)}</td>
+      <td class="s">${x.used ? `<span class="pill u">Օգտագործված</span>` : `<span class="pill w">Սպասվում է</span>`}</td>
+      <td class="a">${x.used ? `<button class="act undo" data-c="${esc(x.code)}" data-u="1">Չեղարկել</button>` : `<button class="act" data-c="${esc(x.code)}">Նշել օգտագործված</button>`}</td></tr>`).join("")}
+    </tbody></table>`).join("") : `<p class="empty">${VIEW === "today" ? "Այսօրվա համար գրանցում չկա։" : "Գրանցում չի գտնվել։"}</p>`;
+  $("#app").innerHTML = `
+    <div class="stats">
+      <div class="st"><b>${ROWS.length}</b><span>Ընդհանուր գրանցում</span></div>
+      <div class="st"><b>${today.length}</b><span>Այսօր սպասվում է</span></div>
+      <div class="st"><b>${used.length}</b><span>Զեղչն օգտագործված</span></div>
+      <div class="st"><b>${ROWS.filter(x => x.date > TODAY).length}</b><span>Առաջիկա օրերին</span></div>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button data-v="today" class="${VIEW==="today"?"on":""}">Այսօր</button>
+        <button data-v="next" class="${VIEW==="next"?"on":""}">Առաջիկա</button>
+        <button data-v="all" class="${VIEW==="all"?"on":""}">Բոլորը</button>
+      </div>
+      <input type="date" id="day" value="${DAY}" aria-label="Ընտրել օր">
+      <input type="search" id="q" value="${esc(Q)}" placeholder="Որոնել՝ կոդ, անուն, հեռախոս" aria-label="Որոնում">
+      <button class="btn" id="rf">Թարմացնել</button>
+      <button class="btn" id="csv">CSV</button>
+      <span class="upd">Թարմացվել է ${updated ? pad(updated.getHours())+":"+pad(updated.getMinutes()) : ""} · ինքնաշխատ՝ ամեն րոպե</span>
+    </div>${body}`;
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { VIEW = b.dataset.v; DAY = ""; draw(); });
+  $("#day").onchange = e => { DAY = e.target.value; VIEW = DAY ? "day" : "today"; draw(); };
+  $("#q").oninput = e => { Q = e.target.value; const p = e.target.selectionStart; draw(); const n = $("#q"); n.focus(); n.setSelectionRange(p,p); };
+  $("#rf").onclick = load;
+  $("#csv").onclick = csv;
+  document.querySelectorAll(".act").forEach(b => b.onclick = () => redeem(b));
+}
+
+async function redeem(b){
+  const undo = !!b.dataset.u, code = b.dataset.c;
+  if (undo && !confirm(`Չեղարկե՞լ ${code} կոդի օգտագործումը`)) return;
+  b.disabled = true; b.textContent = "…";
+  try {
+    const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"redeem", key: KEY, code, undo }) });
+    const j = await r.json();
+    if (!j.ok) throw 0;
+    const row = ROWS.find(x => x.code === code); if (row) row.used = j.used || "";
+    draw();
+  } catch (_) { b.disabled = false; b.textContent = "Սխալ, կրկնել"; }
+}
+
+function csv(){
+  const head = ["Օր","Ժամ","Անուն","Ազգանուն","Հեռախոս","Կոդ","Գրանցվել է","Օգտագործված"];
+  const lines = [head].concat(filtered().map(x => [x.date,x.time,x.first,x.last,x.phone,x.code,x.at,x.used]))
+    .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type:"text/csv" }));
+  a.download = `oske-toms-${TODAY}.csv`; a.click();
+}
+
+load();
+setInterval(() => { if (KEY && document.visibilityState === "visible" && !document.activeElement?.matches("input")) load(); }, 60000);
+</script>
+</body>
+</html>
