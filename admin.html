@@ -139,7 +139,7 @@ function draw(){
   r.forEach(x => (groups[x.date] = groups[x.date] || []).push(x));
   const body = Object.keys(groups).length ? Object.keys(groups).map(d => `
     <div class="day"><h2>${nice(d)}</h2><span>${groups[d].length} գրանցում${d === TODAY ? " · այսօր" : ""}</span></div>
-    <table><thead><tr><th>Ժամ</th><th>Անուն</th><th>Հեռախոս</th><th>Կոդ</th><th>Կարգավիճակ</th><th></th></tr></thead><tbody>
+    <table><thead><tr><th>Ժամ</th><th>Անուն</th><th>Հեռախոս</th><th>№</th><th>Կարգավիճակ</th><th></th></tr></thead><tbody>
     ${groups[d].map(x => `<tr class="${x.used ? "used" : ""}">
       <td class="t">${esc(x.time)}</td><td class="n">${esc(x.first)} ${esc(x.last)}</td>
       <td class="p"><a href="tel:${esc(x.phone.replace(/\s/g,""))}">${esc(x.phone)}</a></td><td class="c">${esc(x.code)}</td>
@@ -160,7 +160,7 @@ function draw(){
         <button data-v="all" class="${VIEW==="all"?"on":""}">Բոլորը</button>
       </div>
       <input type="date" id="day" value="${DAY}" aria-label="Ընտրել օր">
-      <input type="search" id="q" value="${esc(Q)}" placeholder="Որոնել՝ կոդ, անուն, հեռախոս" aria-label="Որոնում">
+      <input type="search" id="q" value="${esc(Q)}" placeholder="Որոնել՝ համար, անուն, հեռախոս" aria-label="Որոնում">
       <button class="btn" id="rf">Թարմացնել</button>
       <button class="btn" id="csv">CSV</button>
       <button class="btn" id="lo">Դուրս գալ (${esc(USER)})</button>
@@ -177,7 +177,7 @@ function draw(){
 
 async function redeem(b){
   const undo = !!b.dataset.u, code = b.dataset.c;
-  if (undo && !confirm(`Չեղարկե՞լ ${code} կոդի օգտագործումը`)) return;
+  if (undo && !confirm(`Չեղարկե՞լ ${code} ամրագրման օգտագործումը`)) return;
   b.disabled = true; b.textContent = "…";
   try {
     const j = await post({ action:"redeem", token: TOKEN, code, undo });
@@ -189,7 +189,7 @@ async function redeem(b){
 }
 
 function csv(){
-  const head = ["Օր","Ժամ","Անուն","Ազգանուն","Հեռախոս","Կոդ","Գրանցվել է","Օգտագործված"];
+  const head = ["Օր","Ժամ","Անուն","Ազգանուն","Հեռախոս","Ամրագրում №","Գրանցվել է","Օգտագործված"];
   const lines = [head].concat(filtered().map(x => [x.date,x.time,x.first,x.last,x.phone,x.code,x.at,x.used]))
     .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
   const a = document.createElement("a");
