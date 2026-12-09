@@ -178,6 +178,7 @@ function draw(){
 async function redeem(b){
   const undo = !!b.dataset.u, code = b.dataset.c;
   if (undo && !confirm(`Չեղարկե՞լ ${code} ամրագրման օգտագործումը`)) return;
+  if (!undo && !confirm(`${code}․ Այցելուն ներկայացրե՞լ է Ոսկե տոմսը։\n\nԱռանց տոմսի զեղչ չի տրվում։`)) return;
   b.disabled = true; b.textContent = "…";
   try {
     const j = await post({ action:"redeem", token: TOKEN, code, undo });
