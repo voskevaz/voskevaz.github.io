@@ -11,6 +11,11 @@
 @font-face{font-family:"Mont";src:url(assets/fonts/mont-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Mont";src:url(assets/fonts/mont-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Mont";src:url(assets/fonts/mont-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-cyr-300.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-cyr-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Mont";src:url(assets/fonts/mont-cyr-500.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Corm";src:url(assets/fonts/corm-lat.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026}
+@font-face{font-family:"Corm";src:url(assets/fonts/corm-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
 :root{
   --paper:#f6eedf; --paper-2:#ebdfc8; --ink:#2b2219; --ink-2:#62564c; --line:rgba(43,34,25,.16);
   --plum:#4a1f3a; --plum-2:#2b1022; --sand:#e6be8a; --ochre:#c48a3a; --gold:#9c6a22; --gold-l:#e6be8a;
@@ -18,6 +23,7 @@
   --sans:"Mont",system-ui,sans-serif;
   --pad:clamp(20px,4vw,56px);
 }
+html[lang=ru],html[lang=en]{--serif:"Corm","Barak",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
@@ -37,9 +43,21 @@ header{position:sticky;top:0;z-index:50;background:rgba(246,238,223,.92);backdro
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;justify-self:center}
 .brand img{height:54px;width:auto}
 .brand span{font:500 12px/1.4 var(--sans);letter-spacing:.36em;color:var(--plum)}
-.hdr .cta-s{justify-self:end;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+.hdr-r{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
+.hdr .cta-s{white-space:nowrap;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
   padding:14px 26px;border:1px solid var(--ink);border-radius:40px;transition:.3s}
 .hdr .cta-s:hover{background:var(--ink);color:var(--paper)}
+.lsw{display:flex;gap:2px}
+.lsw button{appearance:none;border:0;background:none;cursor:pointer;padding:8px 7px;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);opacity:.55;transition:opacity .2s;position:relative}
+.lsw button:hover{opacity:1}
+.lsw button[aria-pressed=true]{opacity:1;color:var(--ink)}
+.lsw button[aria-pressed=true]:after{content:"";position:absolute;left:7px;right:7px;bottom:2px;height:1px;background:var(--gold)}
+.md-l{margin:-10px 0 12px -7px}
+.md-l button{color:#f3e7d3}
+.md-l button[aria-pressed=true]{color:#fff}
+.md-l button[aria-pressed=true]:after{background:var(--gold-l)}
+html:not([lang=hy]) .hero h1{font-size:clamp(84px,min(9.6vw,17vh),158px);line-height:.92;letter-spacing:0}
+html:not([lang=hy]) .md-top .t2{font-size:38px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:1px solid var(--line);min-height:calc(100vh - 84px - 92px)}
@@ -269,6 +287,12 @@ body.lock{overflow:hidden}
   .md{border-radius:26px 26px 0 0;max-height:94dvh;transform:translateY(100%)}
   .md-top{border-radius:26px 26px 0 0;padding:24px 22px 18px} .md-body{padding:24px 22px 28px}
   .md-top .t2{font-size:32px}
+  .brand span{display:none}
+  .hdr-r{gap:6px}
+  .lsw button{padding:8px 5px;font-size:11px;letter-spacing:.06em}
+  .lsw button[aria-pressed=true]:after{left:5px;right:5px}
+  .hdr .cta-s{padding:11px 14px;font-size:11px;letter-spacing:.08em}
+  html:not([lang=hy]) .md-top .t2{font-size:30px}
   .cta-in{align-items:flex-start}
 }
 </style>
@@ -277,28 +301,28 @@ body.lock{overflow:hidden}
 
 <header>
   <div class="hdr">
-    <nav aria-label="Գլխավոր">
-      <a href="#how">Ինչպես</a><a href="#terms">Պայմաններ</a><a href="#wines">Գինիներ</a><a href="#contact">Կապ</a>
+    <nav aria-label="Գլխավոր" data-ia="aria-label:a_nav">
+      <a href="#how" data-i="nav_how">Ինչպես</a><a href="#terms" data-i="nav_terms">Պայմաններ</a><a href="#wines" data-i="nav_wines">Գինիներ</a><a href="#contact" data-i="nav_contact">Կապ</a>
     </nav>
     <a class="brand" href="#top" aria-label="Voskevaz Winery"><img src="assets/logo-plum.webp" alt="Voskevaz Winery"><span>VOSKEVAZ<br>WINERY</span></a>
-    <a class="cta-s" href="#register" data-open>Գրանցվել</a>
+    <div class="hdr-r"><div class="lsw" role="group" aria-label="Language"><button type="button" data-l="hy" lang="hy">Հայ</button><button type="button" data-l="ru" lang="ru">Рус</button><button type="button" data-l="en" lang="en">Eng</button></div><a class="cta-s" href="#register" data-open data-i="register">Գրանցվել</a></div>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
     <div class="hero-l" id="heroL">
-      <div class="eyebrow rv">Ամանոր 2027 · Since 1932</div>
-      <h1 class="rv">Ոսկե<br><em>տոմս</em></h1>
-      <p class="sub rv">Տոմս դեպի ամրոց</p>
-      <p class="lead rv">Գտա՞ր Ոսկե տոմսը Ոսկեվազի շշի վրա։ Գրանցվիր, ընտրիր այցիդ օրն ու ժամը և ստացիր 50% զեղչ ամրոցի տուրի համար։</p>
-      <a class="circle rv" href="#register" data-open><span class="ring">Գրանցվել</span><svg viewBox="0 0 56 12" fill="none" stroke="currentColor"><path d="M0 6h54M48 1l6 5-6 5"/></svg></a>
+      <div class="eyebrow rv" data-i="eb_hero">Ամանոր 2027 · Since 1932</div>
+      <h1 class="rv" data-i="h1">Ոսկե<br><em>տոմս</em></h1>
+      <p class="sub rv" data-i="sub">Տոմս դեպի ամրոց</p>
+      <p class="lead rv" data-i="lead">Գտա՞ր Ոսկե տոմսը Ոսկեվազի շշի վրա։ Գրանցվիր, ընտրիր այցիդ օրն ու ժամը և ստացիր 50% զեղչ ամրոցի տուրի համար։</p>
+      <a class="circle rv" href="#register" data-open><span class="ring" data-i="register">Գրանցվել</span><svg viewBox="0 0 56 12" fill="none" stroke="currentColor"><path d="M0 6h54M48 1l6 5-6 5"/></svg></a>
     </div>
     <div class="hero-r">
-      <div class="seal" role="img" aria-label="50% զեղչ տուրի համար՝ մինչև 2 անձի"><div class="disc"></div>
+      <div class="seal" role="img" aria-label="50% զեղչ տուրի համար՝ մինչև 2 անձի" data-ia="aria-label:a_seal"><div class="disc"></div>
         <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-        <text><textPath href="#cp" textLength="496" lengthAdjust="spacing">ՈՍԿԵ ՏՈՄՍ • ՏՈՒՐԻ ԶԵՂՉ • 2 ԱՆՁԻ ՀԱՄԱՐ • </textPath></text></svg>
-        <div class="c"><div><b>50%</b><small>զեղչ</small></div></div></div>
+        <text><textPath href="#cp" textLength="496" lengthAdjust="spacing" data-i="seal_ring">ՈՍԿԵ ՏՈՄՍ • ՏՈՒՐԻ ԶԵՂՉ • 2 ԱՆՁԻ ՀԱՄԱՐ • </textPath></text></svg>
+        <div class="c"><div><b>50%</b><small data-i="seal_off">զեղչ</small></div></div></div>
       <div class="stage" id="stage">
         <img class="on" src="assets/voskehat.webp" alt="Voskevaz Voskehat Vintage" data-n="Voskehat · Vintage" data-d="Չոր սպիտակ · 2017">
         <img src="assets/haghtanak.webp" alt="Voskevaz Haghtanak, Milagh Vintage" data-n="Haghtanak, Milagh · Vintage" data-d="Չոր կարմիր · 2018">
@@ -308,25 +332,25 @@ body.lock{overflow:hidden}
         <img src="assets/pomegranate.webp" alt="Voskevaz Pomegranate" data-n="Pomegranate" data-d="Կիսաքաղցր նռան գինի">
       </div>
       <div class="wine-cap"><b id="wn">Voskehat · Vintage</b><span id="wd">Չոր սպիտակ · 2017</span></div>
-      <button class="next" id="next" aria-label="Հաջորդ գինին">Հաջորդ</button>
+      <button class="next" id="next" aria-label="Հաջորդ գինին" data-ia="aria-label:a_next" data-i="next">Հաջորդ</button>
     </div>
   </div>
 
   <div class="facts">
-    <div><b>50%</b><span>զեղչ ամրոցի տուրի համար</span></div>
-    <div><b>2</b><span>անձի համար</span></div>
-    <div><b>31.03</b><span>գործում է մինչև 2027թ. մարտի 31-ը</span></div>
+    <div><b>50%</b><span data-i="f1">զեղչ ամրոցի տուրի համար</span></div>
+    <div><b>2</b><span data-i="f2">անձի համար</span></div>
+    <div><b>31.03</b><span data-i="f3">գործում է մինչև 2027թ. մարտի 31-ը</span></div>
   </div>
 
   <section id="how">
     <div class="sec-head">
-      <div><div class="eyebrow rv">Ինչպես է աշխատում</div><h2 class="rv">Երեք քայլ<br>դեպի ամրոց</h2></div>
-      <p class="rv">Ոսկե տոմսը թաքնված է Ոսկեվազի ամանորյա շշերի վրա։</p>
+      <div><div class="eyebrow rv" data-i="eb_how">Ինչպես է աշխատում</div><h2 class="rv" data-i="h_how">Երեք քայլ<br>դեպի ամրոց</h2></div>
+      <p class="rv" data-i="p_how">Ոսկե տոմսը թաքնված է Ոսկեվազի ամանորյա շշերի վրա։</p>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="n">I</div><h3>Գտիր Ոսկե տոմսը</h3><p>Ստուգիր Ոսկեվազի շշի պիտակը։ Ոսկե տոմսի վրա տպված է QR կոդը։</p></div>
-      <div class="step rv"><div class="n">II</div><h3>Գրանցվիր</h3><p>Սկանավորիր QR-ը, ընտրիր այցի օրն ու ժամը և լրացրու տվյալներդ։ Գրանցումը հաստատվում է միանգամից։</p></div>
-      <div class="step rv"><div class="n">III</div><h3>Այցելիր ամրոց</h3><p>Արի ընտրածդ օրը <b>Ոսկե տոմսը հետդ</b>։ Ներկայացրու այն և ստացիր 50% զեղչ ամրոցի տուրի համար։</p></div>
+      <div class="step rv"><div class="n">I</div><h3 data-i="s1h">Գտիր Ոսկե տոմսը</h3><p data-i="s1p">Ստուգիր Ոսկեվազի շշի պիտակը։ Ոսկե տոմսի վրա տպված է QR կոդը։</p></div>
+      <div class="step rv"><div class="n">II</div><h3 data-i="s2h">Գրանցվիր</h3><p data-i="s2p">Սկանավորիր QR-ը, ընտրիր այցի օրն ու ժամը և լրացրու տվյալներդ։ Գրանցումը հաստատվում է միանգամից։</p></div>
+      <div class="step rv"><div class="n">III</div><h3 data-i="s3h">Այցելիր ամրոց</h3><p data-i="s3p">Արի ընտրածդ օրը <b>Ոսկե տոմսը հետդ</b>։ Ներկայացրու այն և ստացիր 50% զեղչ ամրոցի տուրի համար։</p></div>
     </div>
   </section>
 
@@ -335,21 +359,21 @@ body.lock{overflow:hidden}
       <div class="ticket rv">
         <div class="in">
           <img src="assets/logo-plum.webp" alt="">
-          <div><div class="t1">Voskevaz · Ամանոր 2027</div><div class="t2">Ոսկե տոմս</div><div class="t3">50% զեղչ ամրոցի<br>տուրի համար</div></div>
+          <div><div class="t1" data-i="ny">Voskevaz · Ամանոր 2027</div><div class="t2" data-i="gt">Ոսկե տոմս</div><div class="t3" data-i="t3">50% զեղչ ամրոցի<br>տուրի համար</div></div>
         </div>
       </div>
       <div>
-        <div class="eyebrow rv">Պայմաններ</div>
-        <h2 class="rv">Ակցիայի<br>կանոնները</h2>
+        <div class="eyebrow rv" data-i="nav_terms">Պայմաններ</div>
+        <h2 class="rv" data-i="h_terms">Ակցիայի<br>կանոնները</h2>
         <ul class="terms rv">
-          <li><span>Ոսկե տոմսը տալիս է <b>50% զեղչ</b> Ոսկեվազի ամրոցի <b>տուրի</b> համար՝ <b>մինչև 2 անձի</b>։</span></li>
-          <li><span>Զեղչը գործում է <b>միայն տուրի</b> համար։</span></li>
-          <li><span>Զեղչը տրվում է <b>միայն Ոսկե տոմսը ներկայացնելու դեպքում</b>։ Առանց տոմսի զեղչ չի տրվում, նույնիսկ գրանցված լինելու դեպքում։</span></li>
-          <li><span>Տոմսը գործում է մինչև <b>2027թ. մարտի 31-ը</b> ներառյալ։</span></li>
-          <li><span>Զեղչից օգտվելու համար պետք է նախապես գրանցվել այս էջում։</span></li>
-          <li><span>Մեկ հեռախոսահամարով կարելի է գրանցվել միայն մեկ անգամ։</span></li>
-          <li><span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>, բացի <b>դեկտեմբերի 30-ից հունվարի 6-ը</b>, երբ ամրոցը փակ է։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։</span></li>
-          <li><span>Զեղչը չի գումարվում այլ ակցիաների հետ և չի փոխարինվում կանխիկով։</span></li>
+          <li data-i="li1"><span>Ոսկե տոմսը տալիս է <b>50% զեղչ</b> Ոսկեվազի ամրոցի <b>տուրի</b> համար՝ <b>մինչև 2 անձի</b>։</span></li>
+          <li data-i="li2"><span>Զեղչը գործում է <b>միայն տուրի</b> համար։</span></li>
+          <li data-i="li3"><span>Զեղչը տրվում է <b>միայն Ոսկե տոմսը ներկայացնելու դեպքում</b>։ Առանց տոմսի զեղչ չի տրվում, նույնիսկ գրանցված լինելու դեպքում։</span></li>
+          <li data-i="li4"><span>Տոմսը գործում է մինչև <b>2027թ. մարտի 31-ը</b> ներառյալ։</span></li>
+          <li data-i="li5"><span>Զեղչից օգտվելու համար պետք է նախապես գրանցվել այս էջում։</span></li>
+          <li data-i="li6"><span>Մեկ հեռախոսահամարով կարելի է գրանցվել միայն մեկ անգամ։</span></li>
+          <li data-i="li7"><span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>, բացի <b>դեկտեմբերի 30-ից հունվարի 6-ը</b>, երբ ամրոցը փակ է։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։</span></li>
+          <li data-i="li8"><span>Զեղչը չի գումարվում այլ ակցիաների հետ և չի փոխարինվում կանխիկով։</span></li>
         </ul>
       </div>
     </div>
@@ -358,82 +382,83 @@ body.lock{overflow:hidden}
   <section class="cta-band" id="register">
     <img class="emblem" src="assets/logo-gold.webp" alt="">
     <div class="cta-in">
-      <div><div class="eyebrow rv">Գրանցում</div><h2 class="rv">Գտա՞ր Ոսկե տոմսը</h2>
-      <p class="rv">Ընտրիր օրն ու ժամը, լրացրու տվյալներդ, և մենք կսպասենք քեզ ամրոցում։ Մի մոռացիր Ոսկե տոմսը։</p></div>
-      <button class="go rv" data-open>Գրանցել տոմսը</button>
+      <div><div class="eyebrow rv" data-i="eb_reg">Գրանցում</div><h2 class="rv" data-i="h_reg">Գտա՞ր Ոսկե տոմսը</h2>
+      <p class="rv" data-i="p_reg">Ընտրիր օրն ու ժամը, լրացրու տվյալներդ, և մենք կսպասենք քեզ ամրոցում։ Մի մոռացիր Ոսկե տոմսը։</p></div>
+      <button class="go rv" data-open data-i="b_reg">Գրանցել տոմսը</button>
     </div>
   </section>
 
   <section class="wines" id="wines">
     <div class="sec-head">
-      <div><div class="eyebrow rv">Since 1932</div><h2 class="rv">Ոսկեվազի<br>գինիները</h2></div>
-      <p class="rv">Արագածոտնի լանջերից, հայկական տեղական խաղողից և կարասային ավանդույթից։</p>
+      <div><div class="eyebrow rv">Since 1932</div><h2 class="rv" data-i="h_wines">Ոսկեվազի<br>գինիները</h2></div>
+      <p class="rv" data-i="p_wines">Արագածոտնի լանջերից, հայկական տեղական խաղողից և կարասային ավանդույթից։</p>
     </div>
     <div class="row">
-      <div class="wine rv"><img src="assets/voskehat.webp" alt="Voskehat" loading="lazy"><b>Voskehat</b><span>Չոր սպիտակ<br>2017</span></div>
-      <div class="wine rv"><img src="assets/muscat.webp" alt="Muscat" loading="lazy"><b>Muscat</b><span>Չոր սպիտակ<br>2018</span></div>
-      <div class="wine rv"><img src="assets/haghtanak.webp" alt="Haghtanak, Milagh" loading="lazy"><b>Haghtanak, Milagh</b><span>Չոր կարմիր<br>2018</span></div>
-      <div class="wine rv"><img src="assets/areni.webp" alt="Areni" loading="lazy"><b>Areni</b><span>Չոր կարմիր<br>2018</span></div>
-      <div class="wine rv"><img src="assets/rose.webp" alt="Areni Rosé" loading="lazy"><b>Areni Rosé</b><span>Չոր վարդագույն<br>2019</span></div>
-      <div class="wine rv"><img src="assets/pomegranate.webp" alt="Pomegranate" loading="lazy"><b>Pomegranate</b><span>Կիսաքաղցր<br>նռան գինի</span></div>
+      <div class="wine rv"><img src="assets/voskehat.webp" alt="Voskehat" loading="lazy"><b>Voskehat</b><span data-i="w_dw17">Չոր սպիտակ<br>2017</span></div>
+      <div class="wine rv"><img src="assets/muscat.webp" alt="Muscat" loading="lazy"><b>Muscat</b><span data-i="w_dw18">Չոր սպիտակ<br>2018</span></div>
+      <div class="wine rv"><img src="assets/haghtanak.webp" alt="Haghtanak, Milagh" loading="lazy"><b>Haghtanak, Milagh</b><span data-i="w_dr18">Չոր կարմիր<br>2018</span></div>
+      <div class="wine rv"><img src="assets/areni.webp" alt="Areni" loading="lazy"><b>Areni</b><span data-i="w_dr18">Չոր կարմիր<br>2018</span></div>
+      <div class="wine rv"><img src="assets/rose.webp" alt="Areni Rosé" loading="lazy"><b>Areni Rosé</b><span data-i="w_ro19">Չոր վարդագույն<br>2019</span></div>
+      <div class="wine rv"><img src="assets/pomegranate.webp" alt="Pomegranate" loading="lazy"><b>Pomegranate</b><span data-i="w_pom">Կիսաքաղցր<br>նռան գինի</span></div>
     </div>
   </section>
 </main>
 
 <footer id="contact">
   <div class="ft">
-    <div class="c"><b>Հասցե</b><a href="https://maps.google.com/?q=40.26972,44.29361" target="_blank" rel="noopener">Ոսկեվազ գյուղ, 8-րդ փողոց, 19<br>Արագածոտնի մարզ</a><br><span class="hrs">Ամեն օր՝ 10:00–18:00</span></div>
+    <div class="c"><b data-i="ft_addr_h">Հասցե</b><a href="https://maps.google.com/?q=40.26972,44.29361" target="_blank" rel="noopener" data-i="ft_addr">Ոսկեվազ գյուղ, 8-րդ փողոց, 19<br>Արագածոտնի մարզ</a><br><span class="hrs" data-i="ft_hrs">Ամեն օր՝ 10:00–18:00</span></div>
     <img src="assets/logo-gold.webp" alt="Voskevaz Winery">
-    <div class="c r"><b>Կապ և ամրագրում</b><a href="tel:+37499550970">+374 99 55 09 70</a><br><a href="mailto:info@voskevaz.am">info@voskevaz.am</a>
+    <div class="c r"><b data-i="ft_cont">Կապ և ամրագրում</b><a href="tel:+37499550970">+374 99 55 09 70</a><br><a href="mailto:info@voskevaz.am">info@voskevaz.am</a>
       <div class="soc"><a href="https://www.instagram.com/voskevaz_winery/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/VoskevazWinery/" target="_blank" rel="noopener">Facebook</a></div></div>
   </div>
-  <div class="copy"><span>© Voskevaz Winery · Since 1932</span><span>Ոսկե տոմս · Ամանոր 2027</span></div>
+  <div class="copy"><span>© Voskevaz Winery · Since 1932</span><span data-i="copy2">Ոսկե տոմս · Ամանոր 2027</span></div>
 </footer>
 
 <div class="ov" id="ov" aria-hidden="true">
   <div class="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
     <div class="md-top">
-      <div class="t1">Voskevaz · Ամանոր 2027</div>
-      <div class="t2" id="mdT">Ոսկե տոմսի գրանցում</div>
-      <button class="x" id="x" aria-label="Փակել"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+      <div class="lsw md-l" role="group" aria-label="Language"><button type="button" data-l="hy" lang="hy">Հայ</button><button type="button" data-l="ru" lang="ru">Рус</button><button type="button" data-l="en" lang="en">Eng</button></div>
+      <div class="t1" data-i="ny">Voskevaz · Ամանոր 2027</div>
+      <div class="t2" id="mdT" data-i="md_t2">Ոսկե տոմսի գրանցում</div>
+      <button class="x" id="x" aria-label="Փակել" data-ia="aria-label:a_close"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
       <div class="prog" id="prog"><i class="on"></i><i></i></div>
     </div>
     <div class="md-body">
       <div class="stp on" data-s="2">
-        <h3>Ընտրիր այցի օրն ու ժամը</h3>
-        <p class="s">Ամեն օր, 10:00-ից 17:00, մինչև մարտի 31-ը։ Դեկտեմբերի 30-ից հունվարի 6-ը ամրոցը փակ է։ Լրացված ժամերը նշված են մոխրագույնով։</p>
-        <div class="cal"><div class="cal-h"><button id="pm" aria-label="Նախորդ ամիս">‹</button><b id="mt"></b><button id="nm" aria-label="Հաջորդ ամիս">›</button></div><div class="cal-g" id="cg"></div></div>
-        <div class="lbl slots-t">Ժամ</div>
+        <h3 data-i="st2h">Ընտրիր այցի օրն ու ժամը</h3>
+        <p class="s" data-i="st2p">Ամեն օր, 10:00-ից 17:00, մինչև մարտի 31-ը։ Դեկտեմբերի 30-ից հունվարի 6-ը ամրոցը փակ է։ Լրացված ժամերը նշված են մոխրագույնով։</p>
+        <div class="cal"><div class="cal-h"><button id="pm" aria-label="Նախորդ ամիս" data-ia="aria-label:a_pm">‹</button><b id="mt"></b><button id="nm" aria-label="Հաջորդ ամիս" data-ia="aria-label:a_nm">›</button></div><div class="cal-g" id="cg"></div></div>
+        <div class="lbl slots-t" data-i="lbl_time">Ժամ</div>
         <div class="slots" id="sl"></div>
         <p class="slerr" id="slerr" role="alert"></p>
-        <button class="go" id="n2" disabled>Շարունակել</button>
+        <button class="go" id="n2" disabled data-i="cont">Շարունակել</button>
       </div>
       <div class="stp" data-s="3">
-        <h3>Քո տվյալները</h3>
-        <p class="s"><b>Կարևոր է՝</b> այցելության ժամանակ պարտադիր ներկայացրու Ոսկե տոմսը։ Առանց տոմսի զեղչ չի տրվում։</p>
-        <div class="sum"><span>Այց</span><b id="sD"></b><span>Զեղչ</span><b>50% տուրի համար · մինչև 2 անձ</b></div>
-        <div class="field" id="ff"><label class="lbl" for="first">Անուն</label><input class="inp" id="first" autocomplete="given-name"><div class="ferr">Լրացրու անունը</div></div>
-        <div class="field" id="fl"><label class="lbl" for="last">Ազգանուն</label><input class="inp" id="last" autocomplete="family-name"><div class="ferr">Լրացրու ազգանունը</div></div>
-        <div class="field" id="fp"><label class="lbl" for="phone">Հեռախոս</label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374"><div class="ferr" id="perr">Նշիր ճիշտ հեռախոսահամար</div></div>
-        <div class="field" id="fg"><span class="lbl" id="langl">Տուրի լեզուն</span>
+        <h3 data-i="st3h">Քո տվյալները</h3>
+        <p class="s" data-i="st3p"><b>Կարևոր է՝</b> այցելության ժամանակ պարտադիր ներկայացրու Ոսկե տոմսը։ Առանց տոմսի զեղչ չի տրվում։</p>
+        <div class="sum"><span data-i="sum_v">Այց</span><b id="sD"></b><span data-i="sum_d">Զեղչ</span><b data-i="sum_db">50% տուրի համար · մինչև 2 անձ</b></div>
+        <div class="field" id="ff"><label class="lbl" for="first" data-i="l_first">Անուն</label><input class="inp" id="first" autocomplete="given-name"><div class="ferr" data-i="e_first">Լրացրու անունը</div></div>
+        <div class="field" id="fl"><label class="lbl" for="last" data-i="l_last">Ազգանուն</label><input class="inp" id="last" autocomplete="family-name"><div class="ferr" data-i="e_last">Լրացրու ազգանունը</div></div>
+        <div class="field" id="fp"><label class="lbl" for="phone" data-i="l_phone">Հեռախոս</label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374"><div class="ferr" id="perr" data-i="e_phone">Նշիր ճիշտ հեռախոսահամար</div></div>
+        <div class="field" id="fg"><span class="lbl" id="langl" data-i="l_lang">Տուրի լեզուն</span>
           <div class="lang" role="radiogroup" aria-labelledby="langl">
             <label><input type="radio" name="lang" value="hy"><span>Հայերեն</span></label>
             <label><input type="radio" name="lang" value="ru"><span>Русский</span></label>
             <label><input type="radio" name="lang" value="en"><span>English</span></label>
-          </div><div class="ferr">Ընտրիր տուրի լեզուն</div></div>
-        <label class="agree2"><input type="checkbox" id="agree"><span>Գիտեմ, որ զեղչը տրվում է միայն Ոսկե տոմսը ներկայացնելիս։ Ծանոթացել եմ պայմաններին և համաձայն եմ, որ իմ տվյալներն օգտագործվեն այս ակցիայի համար։</span></label>
+          </div><div class="ferr" data-i="e_lang">Ընտրիր տուրի լեզուն</div></div>
+        <label class="agree2"><input type="checkbox" id="agree"><span data-i="agree">Գիտեմ, որ զեղչը տրվում է միայն Ոսկե տոմսը ներկայացնելիս։ Ծանոթացել եմ պայմաններին և համաձայն եմ, որ իմ տվյալներն օգտագործվեն այս ակցիայի համար։</span></label>
         <div class="merr" id="merr" role="alert"></div>
-        <button class="go dark" id="send">Հաստատել գրանցումը</button>
-        <button class="back" data-back="2">← Հետ</button>
+        <button class="go dark" id="send" data-i="send">Հաստատել գրանցումը</button>
+        <button class="back" data-back="2" data-i="back">← Հետ</button>
       </div>
       <div class="stp" data-s="4">
         <div class="ok">
           <div class="ring2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h3>Գրանցումդ հաստատված է</h3>
+          <h3 data-i="okh">Գրանցումդ հաստատված է</h3>
           <div class="cd" id="okC"></div>
           <p class="s" id="okD" style="margin:10px 0 0"></p>
-          <p class="s"><b>Ոսկե տոմսը վերցրու հետդ։</b> Առանց տոմսի զեղչ չի տրվում։ Ներկայացրու այն ամրոցում և ստացիր 50% զեղչ տուրի համար։</p>
-          <button class="go" id="fin">Լավ</button>
+          <p class="s" data-i="okp"><b>Ոսկե տոմսը վերցրու հետդ։</b> Առանց տոմսի զեղչ չի տրվում։ Ներկայացրու այն ամրոցում և ստացիր 50% զեղչ տուրի համար։</p>
+          <button class="go" id="fin" data-i="fin">Լավ</button>
         </div>
       </div>
     </div>
@@ -446,6 +471,23 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbzelPwQEBRy1fbOfNcC-vD
 const CLOSED = [["2026-12-30","2027-01-06"]];
 const isClosed = d => { const k = iso(d); return CLOSED.some(([a,b]) => k >= a && k <= b); };
 const LANGS = { hy:"Հայերեն", ru:"Русский", en:"English" };
+/* ---------- լեզուներ (հայ / рус / eng) ---------- */
+const D = {"nav_how": {"hy": "Ինչպես", "ru": "Как это работает", "en": "How it works"}, "nav_terms": {"hy": "Պայմաններ", "ru": "Условия", "en": "Terms"}, "nav_wines": {"hy": "Գինիներ", "ru": "Вина", "en": "Wines"}, "nav_contact": {"hy": "Կապ", "ru": "Контакты", "en": "Contact"}, "register": {"hy": "Գրանցվել", "ru": "Регистрация", "en": "Register"}, "eb_hero": {"hy": "Ամանոր 2027 · Since 1932", "ru": "Новый год 2027 · Since 1932", "en": "New Year 2027 · Since 1932"}, "h1": {"hy": "Ոսկե<br><em>տոմս</em>", "ru": "Золотой<br><em>билет</em>", "en": "Golden<br><em>Ticket</em>"}, "sub": {"hy": "Տոմս դեպի ամրոց", "ru": "Билет в замок", "en": "Your ticket to the castle"}, "lead": {"hy": "Գտա՞ր Ոսկե տոմսը Ոսկեվազի շշի վրա։ Գրանցվիր, ընտրիր այցիդ օրն ու ժամը և ստացիր 50% զեղչ ամրոցի տուրի համար։", "ru": "Нашли Золотой билет на бутылке Voskevaz? Зарегистрируйтесь, выберите день и время визита и получите скидку 50% на экскурсию по замку.", "en": "Found the Golden Ticket on a bottle of Voskevaz? Register, choose the day and time of your visit and get 50% off the castle tour."}, "seal_ring": {"hy": "ՈՍԿԵ ՏՈՄՍ • ՏՈՒՐԻ ԶԵՂՉ • 2 ԱՆՁԻ ՀԱՄԱՐ • ", "ru": "ЗОЛОТОЙ БИЛЕТ • СКИДКА НА ТУР • ДЛЯ 2 ЧЕЛОВЕК • ", "en": "GOLDEN TICKET • TOUR DISCOUNT • FOR 2 GUESTS • "}, "seal_off": {"hy": "զեղչ", "ru": "скидка", "en": "off"}, "next": {"hy": "Հաջորդ", "ru": "Далее", "en": "Next"}, "f1": {"hy": "զեղչ ամրոցի տուրի համար", "ru": "скидка на экскурсию по замку", "en": "off the castle tour"}, "f2": {"hy": "անձի համար", "ru": "человека", "en": "guests"}, "f3": {"hy": "գործում է մինչև 2027թ. մարտի 31-ը", "ru": "действует до 31 марта 2027 г.", "en": "valid until 31 March 2027"}, "eb_how": {"hy": "Ինչպես է աշխատում", "ru": "Как это работает", "en": "How it works"}, "h_how": {"hy": "Երեք քայլ<br>դեպի ամրոց", "ru": "Три шага<br>до замка", "en": "Three steps<br>to the castle"}, "p_how": {"hy": "Ոսկե տոմսը թաքնված է Ոսկեվազի ամանորյա շշերի վրա։", "ru": "Золотой билет спрятан на новогодних бутылках Voskevaz.", "en": "The Golden Ticket is hidden on Voskevaz New Year bottles."}, "s1h": {"hy": "Գտիր Ոսկե տոմսը", "ru": "Найдите Золотой билет", "en": "Find the Golden Ticket"}, "s1p": {"hy": "Ստուգիր Ոսկեվազի շշի պիտակը։ Ոսկե տոմսի վրա տպված է QR կոդը։", "ru": "Проверьте этикетку бутылки Voskevaz. На Золотом билете напечатан QR-код.", "en": "Check the label on your Voskevaz bottle. The QR code is printed on the Golden Ticket."}, "s2h": {"hy": "Գրանցվիր", "ru": "Зарегистрируйтесь", "en": "Register"}, "s2p": {"hy": "Սկանավորիր QR-ը, ընտրիր այցի օրն ու ժամը և լրացրու տվյալներդ։ Գրանցումը հաստատվում է միանգամից։", "ru": "Отсканируйте QR-код, выберите день и время визита и заполните данные. Регистрация подтверждается сразу.", "en": "Scan the QR code, pick the day and time of your visit and fill in your details. Your registration is confirmed instantly."}, "s3h": {"hy": "Այցելիր ամրոց", "ru": "Посетите замок", "en": "Visit the castle"}, "s3p": {"hy": "Արի ընտրածդ օրը <b>Ոսկե տոմսը հետդ</b>։ Ներկայացրու այն և ստացիր 50% զեղչ ամրոցի տուրի համար։", "ru": "Приходите в выбранный день <b>с Золотым билетом</b>. Предъявите его и получите скидку 50% на экскурсию по замку.", "en": "Come on your chosen day <b>with the Golden Ticket</b>. Show it and get 50% off the castle tour."}, "ny": {"hy": "Voskevaz · Ամանոր 2027", "ru": "Voskevaz · Новый год 2027", "en": "Voskevaz · New Year 2027"}, "gt": {"hy": "Ոսկե տոմս", "ru": "Золотой билет", "en": "Golden Ticket"}, "t3": {"hy": "50% զեղչ ամրոցի<br>տուրի համար", "ru": "Скидка 50%<br>на экскурсию по замку", "en": "50% off<br>the castle tour"}, "h_terms": {"hy": "Ակցիայի<br>կանոնները", "ru": "Правила<br>акции", "en": "Offer<br>terms"}, "li1": {"hy": "<span>Ոսկե տոմսը տալիս է <b>50% զեղչ</b> Ոսկեվազի ամրոցի <b>տուրի</b> համար՝ <b>մինչև 2 անձի</b>։</span>", "ru": "<span>Золотой билет даёт <b>скидку 50%</b> на <b>экскурсию</b> по замку Voskevaz <b>до 2 человек</b>.</span>", "en": "<span>The Golden Ticket gives <b>50% off</b> the Voskevaz castle <b>tour</b> for <b>up to 2 people</b>.</span>"}, "li2": {"hy": "<span>Զեղչը գործում է <b>միայն տուրի</b> համար։</span>", "ru": "<span>Скидка действует <b>только на экскурсию</b>.</span>", "en": "<span>The discount applies <b>to the tour only</b>.</span>"}, "li3": {"hy": "<span>Զեղչը տրվում է <b>միայն Ոսկե տոմսը ներկայացնելու դեպքում</b>։ Առանց տոմսի զեղչ չի տրվում, նույնիսկ գրանցված լինելու դեպքում։</span>", "ru": "<span>Скидка предоставляется <b>только при предъявлении Золотого билета</b>. Без билета скидки нет, даже при наличии регистрации.</span>", "en": "<span>The discount is given <b>only when the Golden Ticket is presented</b>. No ticket, no discount, even if you are registered.</span>"}, "li4": {"hy": "<span>Տոմսը գործում է մինչև <b>2027թ. մարտի 31-ը</b> ներառյալ։</span>", "ru": "<span>Билет действует до <b>31 марта 2027 г.</b> включительно.</span>", "en": "<span>The ticket is valid until <b>31 March 2027</b> inclusive.</span>"}, "li5": {"hy": "<span>Զեղչից օգտվելու համար պետք է նախապես գրանցվել այս էջում։</span>", "ru": "<span>Чтобы воспользоваться скидкой, нужно заранее зарегистрироваться на этой странице.</span>", "en": "<span>To use the discount, register in advance on this page.</span>"}, "li6": {"hy": "<span>Մեկ հեռախոսահամարով կարելի է գրանցվել միայն մեկ անգամ։</span>", "ru": "<span>С одного номера телефона можно зарегистрироваться только один раз.</span>", "en": "<span>Each phone number can be registered only once.</span>"}, "li7": {"hy": "<span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>, բացի <b>դեկտեմբերի 30-ից հունվարի 6-ը</b>, երբ ամրոցը փակ է։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։</span>", "ru": "<span>При регистрации выберите день и время визита: ежедневно <b>10:00–17:00</b>, кроме периода <b>с 30 декабря по 6 января</b>, когда замок закрыт. Количество мест на каждый час ограничено.</span>", "en": "<span>When registering, choose the day and time of your visit: daily <b>10:00–17:00</b>, except <b>30 December – 6 January</b>, when the castle is closed. Places are limited for each hour.</span>"}, "li8": {"hy": "<span>Զեղչը չի գումարվում այլ ակցիաների հետ և չի փոխարինվում կանխիկով։</span>", "ru": "<span>Скидка не суммируется с другими акциями и не заменяется деньгами.</span>", "en": "<span>The discount cannot be combined with other offers or exchanged for cash.</span>"}, "eb_reg": {"hy": "Գրանցում", "ru": "Регистрация", "en": "Registration"}, "h_reg": {"hy": "Գտա՞ր Ոսկե տոմսը", "ru": "Нашли Золотой билет?", "en": "Found the Golden Ticket?"}, "p_reg": {"hy": "Ընտրիր օրն ու ժամը, լրացրու տվյալներդ, և մենք կսպասենք քեզ ամրոցում։ Մի մոռացիր Ոսկե տոմսը։", "ru": "Выберите день и время, заполните данные, и мы будем ждать вас в замке. Не забудьте Золотой билет.", "en": "Choose a day and time, fill in your details and we will be waiting for you at the castle. Don't forget the Golden Ticket."}, "b_reg": {"hy": "Գրանցել տոմսը", "ru": "Зарегистрировать билет", "en": "Register my ticket"}, "h_wines": {"hy": "Ոսկեվազի<br>գինիները", "ru": "Вина<br>Voskevaz", "en": "Voskevaz<br>wines"}, "p_wines": {"hy": "Արագածոտնի լանջերից, հայկական տեղական խաղողից և կարասային ավանդույթից։", "ru": "Со склонов Арагацотна, из местных армянских сортов винограда и по традиции карасов.", "en": "From the slopes of Aragatsotn, native Armenian grapes and the karas tradition."}, "w_dw17": {"hy": "Չոր սպիտակ<br>2017", "ru": "Сухое белое<br>2017", "en": "Dry white<br>2017"}, "w_dw18": {"hy": "Չոր սպիտակ<br>2018", "ru": "Сухое белое<br>2018", "en": "Dry white<br>2018"}, "w_dr18": {"hy": "Չոր կարմիր<br>2018", "ru": "Сухое красное<br>2018", "en": "Dry red<br>2018"}, "w_ro19": {"hy": "Չոր վարդագույն<br>2019", "ru": "Сухое розовое<br>2019", "en": "Dry rosé<br>2019"}, "w_pom": {"hy": "Կիսաքաղցր<br>նռան գինի", "ru": "Полусладкое<br>гранатовое вино", "en": "Semi-sweet<br>pomegranate wine"}, "ft_addr_h": {"hy": "Հասցե", "ru": "Адрес", "en": "Address"}, "ft_addr": {"hy": "Ոսկեվազ գյուղ, 8-րդ փողոց, 19<br>Արագածոտնի մարզ", "ru": "с. Воскеваз, 8-я улица, 19<br>Арагацотнская область", "en": "19, 8th Street, Voskevaz village<br>Aragatsotn Province"}, "ft_hrs": {"hy": "Ամեն օր՝ 10:00–18:00", "ru": "Ежедневно: 10:00–18:00", "en": "Daily: 10:00–18:00"}, "ft_cont": {"hy": "Կապ և ամրագրում", "ru": "Контакты и бронирование", "en": "Contact &amp; booking"}, "copy2": {"hy": "Ոսկե տոմս · Ամանոր 2027", "ru": "Золотой билет · Новый год 2027", "en": "Golden Ticket · New Year 2027"}, "md_t2": {"hy": "Ոսկե տոմսի գրանցում", "ru": "Регистрация Золотого билета", "en": "Golden Ticket registration"}, "st2h": {"hy": "Ընտրիր այցի օրն ու ժամը", "ru": "Выберите день и время визита", "en": "Choose the day and time of your visit"}, "st2p": {"hy": "Ամեն օր, 10:00-ից 17:00, մինչև մարտի 31-ը։ Դեկտեմբերի 30-ից հունվարի 6-ը ամրոցը փակ է։ Լրացված ժամերը նշված են մոխրագույնով։", "ru": "Ежедневно с 10:00 до 17:00, до 31 марта. С 30 декабря по 6 января замок закрыт. Занятые часы отмечены серым.", "en": "Daily from 10:00 to 17:00, until 31 March. The castle is closed from 30 December to 6 January. Booked hours are greyed out."}, "lbl_time": {"hy": "Ժամ", "ru": "Время", "en": "Time"}, "cont": {"hy": "Շարունակել", "ru": "Продолжить", "en": "Continue"}, "st3h": {"hy": "Քո տվյալները", "ru": "Ваши данные", "en": "Your details"}, "st3p": {"hy": "<b>Կարևոր է՝</b> այցելության ժամանակ պարտադիր ներկայացրու Ոսկե տոմսը։ Առանց տոմսի զեղչ չի տրվում։", "ru": "<b>Важно:</b> при посещении обязательно предъявите Золотой билет. Без билета скидка не предоставляется.", "en": "<b>Important:</b> be sure to bring the Golden Ticket to your visit. No ticket, no discount."}, "sum_v": {"hy": "Այց", "ru": "Визит", "en": "Visit"}, "sum_d": {"hy": "Զեղչ", "ru": "Скидка", "en": "Discount"}, "sum_db": {"hy": "50% տուրի համար · մինչև 2 անձ", "ru": "50% на экскурсию · до 2 человек", "en": "50% off the tour · up to 2 people"}, "l_first": {"hy": "Անուն", "ru": "Имя", "en": "First name"}, "l_last": {"hy": "Ազգանուն", "ru": "Фамилия", "en": "Last name"}, "l_phone": {"hy": "Հեռախոս", "ru": "Телефон", "en": "Phone"}, "l_lang": {"hy": "Տուրի լեզուն", "ru": "Язык экскурсии", "en": "Tour language"}, "e_first": {"hy": "Լրացրու անունը", "ru": "Укажите имя", "en": "Enter your first name"}, "e_last": {"hy": "Լրացրու ազգանունը", "ru": "Укажите фамилию", "en": "Enter your last name"}, "e_phone": {"hy": "Նշիր ճիշտ հեռախոսահամար", "ru": "Укажите правильный номер телефона", "en": "Enter a valid phone number"}, "e_lang": {"hy": "Ընտրիր տուրի լեզուն", "ru": "Выберите язык экскурсии", "en": "Choose the tour language"}, "agree": {"hy": "Գիտեմ, որ զեղչը տրվում է միայն Ոսկե տոմսը ներկայացնելիս։ Ծանոթացել եմ պայմաններին և համաձայն եմ, որ իմ տվյալներն օգտագործվեն այս ակցիայի համար։", "ru": "Я знаю, что скидка предоставляется только при предъявлении Золотого билета. Я ознакомлен(а) с условиями и согласен(на) на использование моих данных в рамках этой акции.", "en": "I understand that the discount is given only when the Golden Ticket is presented. I have read the terms and agree to my data being used for this offer."}, "send": {"hy": "Հաստատել գրանցումը", "ru": "Подтвердить регистрацию", "en": "Confirm registration"}, "back": {"hy": "← Հետ", "ru": "← Назад", "en": "← Back"}, "okh": {"hy": "Գրանցումդ հաստատված է", "ru": "Ваша регистрация подтверждена", "en": "Your registration is confirmed"}, "okp": {"hy": "<b>Ոսկե տոմսը վերցրու հետդ։</b> Առանց տոմսի զեղչ չի տրվում։ Ներկայացրու այն ամրոցում և ստացիր 50% զեղչ տուրի համար։", "ru": "<b>Возьмите Золотой билет с собой.</b> Без билета скидка не предоставляется. Предъявите его в замке и получите скидку 50% на экскурсию.", "en": "<b>Bring the Golden Ticket with you.</b> No ticket, no discount. Show it at the castle and get 50% off the tour."}, "fin": {"hy": "Լավ", "ru": "Хорошо", "en": "OK"}, "a_nav": {"hy": "Գլխավոր", "ru": "Главное меню", "en": "Main menu"}, "a_seal": {"hy": "50% զեղչ տուրի համար՝ մինչև 2 անձի", "ru": "Скидка 50% на экскурсию до 2 человек", "en": "50% off the tour for up to 2 people"}, "a_next": {"hy": "Հաջորդ գինին", "ru": "Следующее вино", "en": "Next wine"}, "a_close": {"hy": "Փակել", "ru": "Закрыть", "en": "Close"}, "a_pm": {"hy": "Նախորդ ամիս", "ru": "Предыдущий месяц", "en": "Previous month"}, "a_nm": {"hy": "Հաջորդ ամիս", "ru": "Следующий месяц", "en": "Next month"}, "d:Չոր սպիտակ · 2017": {"hy": "Չոր սպիտակ · 2017", "ru": "Сухое белое · 2017", "en": "Dry white · 2017"}, "d:Չոր կարմիր · 2018": {"hy": "Չոր կարմիր · 2018", "ru": "Сухое красное · 2018", "en": "Dry red · 2018"}, "d:Չոր սպիտակ · 2018": {"hy": "Չոր սպիտակ · 2018", "ru": "Сухое белое · 2018", "en": "Dry white · 2018"}, "d:Չոր վարդագույն · 2019": {"hy": "Չոր վարդագույն · 2019", "ru": "Сухое розовое · 2019", "en": "Dry rosé · 2019"}, "d:Կիսաքաղցր նռան գինի": {"hy": "Կիսաքաղցր նռան գինի", "ru": "Полусладкое гранатовое вино", "en": "Semi-sweet pomegranate wine"}};
+const M = {
+  closed:   {hy:"Ամրոցը փակ է", ru:"Замок закрыт", en:"Castle closed"},
+  full:     {hy:"լրացված", ru:"занято", en:"booked"},
+  agree:    {hy:"Խնդրում ենք համաձայնել պայմաններին։", ru:"Пожалуйста, подтвердите согласие с условиями.", en:"Please accept the terms."},
+  sending:  {hy:"Ուղարկվում է…", ru:"Отправка…", en:"Sending…"},
+  used:     {hy:"Այս համարով արդեն գրանցվել են։ Հարցերի դեպքում զանգիր՝ +374 99 55 09 70։", ru:"С этого номера уже есть регистрация. По вопросам звоните: +374 99 55 09 70.", en:"This number is already registered. For questions call +374 99 55 09 70."},
+  cday:     {hy:"Այդ օրը ամրոցը փակ է։ Ընտրիր այլ օր։", ru:"В этот день замок закрыт. Выберите другой день.", en:"The castle is closed on that day. Please choose another day."},
+  date:     {hy:"Ընտրված օրը կամ ժամը հասանելի չէ։ Ընտրիր ուրիշը։", ru:"Выбранный день или время недоступны. Выберите другие.", en:"That day or time is not available. Please choose another."},
+  fullh:    {hy:"Այդ ժամն արդեն լրացվեց։ Ընտրիր այլ ժամ։", ru:"Это время уже занято. Выберите другое.", en:"That hour is now fully booked. Please choose another."},
+  expired:  {hy:"Ակցիան ավարտվել է։", ru:"Акция завершена.", en:"The offer has ended."},
+  err:      {hy:"Ինչ-որ բան չստացվեց։ Փորձիր նորից կամ զանգիր՝ +374 99 55 09 70։", ru:"Что-то пошло не так. Попробуйте ещё раз или позвоните: +374 99 55 09 70.", en:"Something went wrong. Please try again or call +374 99 55 09 70."},
+  title:    {hy:"Ոսկե տոմս · Voskevaz Winery", ru:"Золотой билет · Voskevaz Winery", en:"Golden Ticket · Voskevaz Winery"}
+};
+let L = "hy";
+const tr = k => (M[k] || D[k])[L];
 const END = new Date(2027, 2, 31);           // վերջին օրը
 const HOURS = [10,11,12,13,14,15,16,17];     // ժամերը
 const CAP = 5;                               // առավելագույնը 5 գրանցում ժամին (ստուգվում է սերվերում)
@@ -462,9 +504,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
 
 /* bottles */
+const dDesc = im => (D["d:" + im.dataset.d] || {})[L] || im.dataset.d;
 const imgs = [...document.querySelectorAll("#stage img")]; let cur = 0, timer;
 function show(n){ imgs[cur].classList.remove("on"); cur = (n + imgs.length) % imgs.length; imgs[cur].classList.add("on");
-  $("wn").textContent = imgs[cur].dataset.n; $("wd").textContent = imgs[cur].dataset.d; }
+  $("wn").textContent = imgs[cur].dataset.n; $("wd").textContent = dDesc(imgs[cur]); }
 function auto(){ clearInterval(timer); timer = setInterval(() => show(cur + 1), 4500); }
 $("next").onclick = () => { show(cur + 1); auto(); }; auto();
 
@@ -479,7 +522,7 @@ $("x").onclick = closeM; $("fin").onclick = closeM;
 ov.addEventListener("click", e => { if (e.target === ov) closeM(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("open")) closeM(); });
 
-let step = 2;
+let step = 2, DONE = null;
 function go(n){ step = n; ov.querySelectorAll(".stp").forEach(s => s.classList.toggle("on", +s.dataset.s === n));
   [...$("prog").children].forEach((i, k) => i.classList.toggle("on", k < n - 1));
   $("prog").style.visibility = n === 4 ? "hidden" : "visible";
@@ -487,20 +530,29 @@ function go(n){ step = n; ov.querySelectorAll(".stp").forEach(s => s.classList.t
 ov.querySelectorAll("[data-back]").forEach(b => b.onclick = () => go(+b.dataset.back));
 
 /* step 2: calendar + slots */
-const MN = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
-const MNg = ["հունվարի","փետրվարի","մարտի","ապրիլի","մայիսի","հունիսի","հուլիսի","օգոստոսի","սեպտեմբերի","հոկտեմբերի","նոյեմբերի","դեկտեմբերի"];
-const WD = ["Երկ","Երք","Չրք","Հնգ","Ուրբ","Շբթ","Կիր"];
+const CAL = {
+  hy:{ MN:["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"],
+       MNg:["հունվարի","փետրվարի","մարտի","ապրիլի","մայիսի","հունիսի","հուլիսի","օգոստոսի","սեպտեմբերի","հոկտեմբերի","նոյեմբերի","դեկտեմբերի"],
+       WD:["Երկ","Երք","Չրք","Հնգ","Ուրբ","Շբթ","Կիր"] },
+  ru:{ MN:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+       MNg:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
+       WD:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"] },
+  en:{ MN:["January","February","March","April","May","June","July","August","September","October","November","December"],
+       MNg:["January","February","March","April","May","June","July","August","September","October","November","December"],
+       WD:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] }
+};
 const today = new Date(); today.setHours(0,0,0,0);
 let view = new Date(today.getFullYear(), today.getMonth(), 1), DAY = null, HOUR = null;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const nice = d => `${d.getDate()} ${MNg[d.getMonth()]}, ${WD[(d.getDay()+6)%7]}`;
+const nice = d => { const c = CAL[L], w = c.WD[(d.getDay()+6)%7];
+  return L === "en" ? `${w}, ${d.getDate()} ${c.MNg[d.getMonth()]}` : `${d.getDate()} ${c.MNg[d.getMonth()]}, ${w}`; };
 function hoursFor(d){ const now = new Date();
   return HOURS.filter(h => !(d && d.getTime() === today.getTime() && h <= now.getHours())); }
 function drawCal(){
-  $("mt").textContent = `${MN[view.getMonth()]} ${view.getFullYear()}`;
+  $("mt").textContent = `${CAL[L].MN[view.getMonth()]} ${view.getFullYear()}`;
   $("pm").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
   $("nm").disabled = new Date(view.getFullYear(), view.getMonth()+1, 1) > END;
-  const g = $("cg"); g.innerHTML = WD.map(w => `<div class="wd">${w}</div>`).join("");
+  const g = $("cg"); g.innerHTML = CAL[L].WD.map(w => `<div class="wd">${w}</div>`).join("");
   const off = (view.getDay()+6)%7, days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
   for (let i = 0; i < off; i++) g.insertAdjacentHTML("beforeend","<span></span>");
   for (let d = 1; d <= days; d++){
@@ -508,7 +560,7 @@ function drawCal(){
     b.textContent = d; b.type = "button"; b.setAttribute("aria-label", nice(dt));
     const closed = isClosed(dt);
     b.disabled = dt < today || dt > END || closed || !hoursFor(dt).length;
-    if (closed) { b.classList.add("cl"); b.title = "Ամրոցը փակ է"; }
+    if (closed) { b.classList.add("cl"); b.title = tr("closed"); }
     if (DAY && dt.getTime() === DAY.getTime()) b.classList.add("sel");
     b.onclick = () => { DAY = dt; HOUR = null; drawCal(); drawSlots(); loadFull(dt); };
     g.appendChild(b);
@@ -521,7 +573,7 @@ async function loadFull(d){ const k = iso(d); if (!/^https:/.test(ENDPOINT)) ret
 function drawSlots(){ const s = $("sl"); s.innerHTML = ""; const ok = hoursFor(DAY);
   HOURS.forEach(h => { const b = document.createElement("button"); b.type = "button";
     const full = DAY && FULL_FOR === iso(DAY) && FULL.has(`${h}:00`);
-    b.innerHTML = full ? `${h}:00<small>լրացված</small>` : `${h}:00`;
+    b.innerHTML = full ? `${h}:00<small>${tr("full")}</small>` : `${h}:00`;
     b.disabled = !DAY || !ok.includes(h) || full; b.style.opacity = b.disabled ? .35 : 1;
     if (full && HOUR === h) HOUR = null;
     if (h === HOUR) b.classList.add("sel");
@@ -543,30 +595,48 @@ $("send").onclick = async () => {
   if (!last) { $("fl").classList.add("bad"); ok = false; }
   const lang = (document.querySelector('.lang input:checked') || {}).value || "";
   if (!lang) { $("fg").classList.add("bad"); ok = false; }
-  if (phone.replace(/\D/g,"").length < 8) { $("perr").textContent = "Նշիր ճիշտ հեռախոսահամար"; $("fp").classList.add("bad"); ok = false; }
+  if (phone.replace(/\D/g,"").length < 8) { $("perr").textContent = tr("e_phone"); $("fp").classList.add("bad"); ok = false; }
   if (!ok) return;
-  if (!$("agree").checked) { $("merr").textContent = "Խնդրում ենք համաձայնել պայմաններին։"; return; }
-  const b = $("send"); b.disabled = true; b.textContent = "Ուղարկվում է…";
+  if (!$("agree").checked) { $("merr").textContent = tr("agree"); return; }
+  const b = $("send"); b.disabled = true; b.textContent = tr("sending");
   try {
     const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
       body: JSON.stringify({ first, last, phone, lang, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
     const j = await r.json();
-    if (j.ok) { $("okC").textContent = "№ " + j.id; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00 · ${LANGS[lang]}`; go(4); }
-    else if (j.error === "phone_used") { $("perr").textContent = "Այս համարով արդեն գրանցվել են։ Հարցերի դեպքում զանգիր՝ +374 99 55 09 70։"; $("fp").classList.add("bad"); }
-    else if (j.error === "closed") { DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); $("slerr").textContent = "Այդ օրը ամրոցը փակ է։ Ընտրիր այլ օր։"; }
+    if (j.ok) { $("okC").textContent = "№ " + j.id; DONE = { d: DAY, h: HOUR, lang }; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00 · ${LANGS[lang]}`; go(4); }
+    else if (j.error === "phone_used") { $("perr").textContent = tr("used"); $("fp").classList.add("bad"); }
+    else if (j.error === "closed") { DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); $("slerr").textContent = tr("cday"); }
     else if (j.error === "lang") { $("fg").classList.add("bad"); }
-    else if (j.error === "phone") { $("perr").textContent = "Նշիր ճիշտ հեռախոսահամար"; $("fp").classList.add("bad"); }
-    else if (j.error === "date") { $("merr").textContent = "Ընտրված օրը կամ ժամը հասանելի չէ։ Ընտրիր ուրիշը։"; }
+    else if (j.error === "phone") { $("perr").textContent = tr("e_phone"); $("fp").classList.add("bad"); }
+    else if (j.error === "date") { $("merr").textContent = tr("date"); }
     else if (j.error === "full") { FULL.add(`${HOUR}:00`); FULL_FOR = iso(DAY); HOUR = null; drawSlots(); go(2);
-      $("slerr").textContent = "Այդ ժամն արդեն լրացվեց։ Ընտրիր այլ ժամ։"; }
-    else if (j.error === "expired") $("merr").textContent = "Ակցիան ավարտվել է։";
+      $("slerr").textContent = tr("fullh"); }
+    else if (j.error === "expired") $("merr").textContent = tr("expired");
     else throw 0;
-  } catch (_) { $("merr").textContent = "Ինչ-որ բան չստացվեց։ Փորձիր նորից կամ զանգիր՝ +374 99 55 09 70։"; }
-  b.disabled = false; b.textContent = "Հաստատել գրանցումը";
+  } catch (_) { $("merr").textContent = tr("err"); }
+  b.disabled = false; b.textContent = tr("send");
 };
-function reset(){ ["first","last","phone"].forEach(i => $(i).value = ""); $("agree").checked = false;
+function reset(){ DONE = null; ["first","last","phone"].forEach(i => $(i).value = ""); $("agree").checked = false;
   document.querySelectorAll(".lang input").forEach(x => x.checked = false);
   DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); }
+
+/* լեզվի փոխում */
+function setLang(l, save){
+  if (!D.h1[l]) l = "hy"; L = l;
+  document.documentElement.lang = l; document.title = tr("title");
+  document.querySelectorAll("[data-i]").forEach(el => { const v = D[el.dataset.i]; if (v) el.innerHTML = v[l]; });
+  document.querySelectorAll("[data-ia]").forEach(el => { const [a, k] = el.dataset.ia.split(":"); el.setAttribute(a, D[k][l]); });
+  document.querySelectorAll(".lsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  $("wd").textContent = dDesc(imgs[cur]);
+  drawCal(); drawSlots(); $("merr").textContent = ""; $("slerr").textContent = "";
+  if (DAY && HOUR !== null) $("sD").textContent = `${nice(DAY)} · ${HOUR}:00`;
+  if (DONE) $("okD").textContent = `${nice(DONE.d)} · ${DONE.h}:00 · ${LANGS[DONE.lang]}`;
+  if (save) { try { localStorage.setItem("ot_lang", l); } catch (_) {} }
+}
+document.querySelectorAll(".lsw button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l, true)));
+(() => { let l = new URLSearchParams(location.search).get("lang");
+  if (!l) { try { l = localStorage.getItem("ot_lang"); } catch (_) {} }
+  setLang(l || "hy", false); })();
 
 /* QR-ով եկողների համար պատուհանը բացվում է ինքնուրույն (?qr կամ #register) */
 if (new URLSearchParams(location.search).has("qr") || location.hash === "#register") openM();
