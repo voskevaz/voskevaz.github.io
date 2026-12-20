@@ -43,6 +43,7 @@ th{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;col
 td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
 td.t{font-weight:500;white-space:nowrap}
 td.c{font-weight:500;letter-spacing:.06em;white-space:nowrap}
+td.lg{font-weight:500;color:var(--plum);white-space:nowrap}
 td a{color:inherit}
 tr.used td{color:var(--ink-2)}
 .pill{display:inline-block;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;white-space:nowrap}
@@ -67,7 +68,7 @@ tr.used td{color:var(--ink-2)}
   tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:14px;display:grid;grid-template-columns:62px 1fr;gap:3px 12px;align-items:start}
   td{border:0;padding:0}
   td.t{grid-row:1/5;font:500 20px/1.2 var(--sans);color:var(--plum)}
-  td.n{font-weight:500;grid-column:2} td.p,td.c,td.s{grid-column:2} td.c{font-size:13px}
+  td.n{font-weight:500;grid-column:2} td.p,td.c,td.lg,td.s{grid-column:2} td.c{font-size:13px}
   td.a{grid-column:1/-1;margin-top:10px} td.a .act{width:100%;padding:12px}
   .bar input[type=search]{flex-basis:100%}
   .hd img{height:48px}
@@ -139,10 +140,11 @@ function draw(){
   r.forEach(x => (groups[x.date] = groups[x.date] || []).push(x));
   const body = Object.keys(groups).length ? Object.keys(groups).map(d => `
     <div class="day"><h2>${nice(d)}</h2><span>${groups[d].length} գրանցում${d === TODAY ? " · այսօր" : ""}</span></div>
-    <table><thead><tr><th>Ժամ</th><th>Անուն</th><th>Հեռախոս</th><th>№</th><th>Կարգավիճակ</th><th></th></tr></thead><tbody>
+    <table><thead><tr><th>Ժամ</th><th>Անուն</th><th>Հեռախոս</th><th>№</th><th>Լեզու</th><th>Կարգավիճակ</th><th></th></tr></thead><tbody>
     ${groups[d].map(x => `<tr class="${x.used ? "used" : ""}">
       <td class="t">${esc(x.time)}</td><td class="n">${esc(x.first)} ${esc(x.last)}</td>
       <td class="p"><a href="tel:${esc(x.phone.replace(/\s/g,""))}">${esc(x.phone)}</a></td><td class="c">${esc(x.code)}</td>
+      <td class="lg">${esc(x.lang || "—")}</td>
       <td class="s">${x.used ? `<span class="pill u">Օգտագործված</span>` : `<span class="pill w">Սպասվում է</span>`}</td>
       <td class="a">${x.used ? `<button class="act undo" data-c="${esc(x.code)}" data-u="1">Չեղարկել</button>` : `<button class="act" data-c="${esc(x.code)}">Նշել օգտագործված</button>`}</td></tr>`).join("")}
     </tbody></table>`).join("") : `<p class="empty">${VIEW === "today" ? "Այսօրվա համար գրանցում չկա։" : "Գրանցում չի գտնվել։"}</p>`;
@@ -190,8 +192,8 @@ async function redeem(b){
 }
 
 function csv(){
-  const head = ["Օր","Ժամ","Անուն","Ազգանուն","Հեռախոս","Ամրագրում №","Գրանցվել է","Օգտագործված"];
-  const lines = [head].concat(filtered().map(x => [x.date,x.time,x.first,x.last,x.phone,x.code,x.at,x.used]))
+  const head = ["Օր","Ժամ","Անուն","Ազգանուն","Հեռախոս","Ամրագրում №","Տուրի լեզու","Գրանցվել է","Օգտագործված"];
+  const lines = [head].concat(filtered().map(x => [x.date,x.time,x.first,x.last,x.phone,x.code,x.lang||"",x.at,x.used]))
     .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type:"text/csv" }));

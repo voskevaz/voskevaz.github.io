@@ -222,6 +222,13 @@ body.lock{overflow:hidden}
 .inp:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(185,138,62,.18)}
 .inp.code{height:72px;text-align:center;font:500 26px var(--sans);letter-spacing:.28em;text-transform:uppercase}
 .field{margin-bottom:18px}
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lang label{position:relative;cursor:pointer}
+.lang input{position:absolute;opacity:0;pointer-events:none}
+.lang span{display:block;text-align:center;padding:14px 6px;border:1px solid var(--line);border-radius:14px;background:#fffaf1;font:500 15px/1 var(--sans);transition:background .2s,border-color .2s,color .2s}
+.lang input:checked+span{background:var(--plum-2);border-color:var(--plum-2);color:#f6ead6}
+.lang input:focus-visible+span{outline:2px solid var(--ochre);outline-offset:2px}
+.cal button.cl{text-decoration:line-through;opacity:.3}
 .field.bad .inp{border-color:#c4533f;box-shadow:0 0 0 4px rgba(196,83,63,.12)}
 .ferr{display:none;color:#b0412e;font-size:14px;margin-top:8px}
 .field.bad .ferr{display:block}
@@ -341,7 +348,7 @@ body.lock{overflow:hidden}
           <li><span>Տոմսը գործում է մինչև <b>2027թ. մարտի 31-ը</b> ներառյալ։</span></li>
           <li><span>Զեղչից օգտվելու համար պետք է նախապես գրանցվել այս էջում։</span></li>
           <li><span>Մեկ հեռախոսահամարով կարելի է գրանցվել միայն մեկ անգամ։</span></li>
-          <li><span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։</span></li>
+          <li><span>Գրանցման ժամանակ ընտրիր այցի օրն ու ժամը՝ ամեն օր <b>10:00–17:00</b>, բացի <b>դեկտեմբերի 30-ից հունվարի 6-ը</b>, երբ ամրոցը փակ է։ Յուրաքանչյուր ժամին տեղերը սահմանափակ են։</span></li>
           <li><span>Զեղչը չի գումարվում այլ ակցիաների հետ և չի փոխարինվում կանխիկով։</span></li>
         </ul>
       </div>
@@ -394,7 +401,7 @@ body.lock{overflow:hidden}
     <div class="md-body">
       <div class="stp on" data-s="2">
         <h3>Ընտրիր այցի օրն ու ժամը</h3>
-        <p class="s">Ամեն օր, 10:00-ից 17:00, մինչև մարտի 31-ը։ Լրացված ժամերը նշված են մոխրագույնով։</p>
+        <p class="s">Ամեն օր, 10:00-ից 17:00, մինչև մարտի 31-ը։ Դեկտեմբերի 30-ից հունվարի 6-ը ամրոցը փակ է։ Լրացված ժամերը նշված են մոխրագույնով։</p>
         <div class="cal"><div class="cal-h"><button id="pm" aria-label="Նախորդ ամիս">‹</button><b id="mt"></b><button id="nm" aria-label="Հաջորդ ամիս">›</button></div><div class="cal-g" id="cg"></div></div>
         <div class="lbl slots-t">Ժամ</div>
         <div class="slots" id="sl"></div>
@@ -408,6 +415,12 @@ body.lock{overflow:hidden}
         <div class="field" id="ff"><label class="lbl" for="first">Անուն</label><input class="inp" id="first" autocomplete="given-name"><div class="ferr">Լրացրու անունը</div></div>
         <div class="field" id="fl"><label class="lbl" for="last">Ազգանուն</label><input class="inp" id="last" autocomplete="family-name"><div class="ferr">Լրացրու ազգանունը</div></div>
         <div class="field" id="fp"><label class="lbl" for="phone">Հեռախոս</label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374"><div class="ferr" id="perr">Նշիր ճիշտ հեռախոսահամար</div></div>
+        <div class="field" id="fg"><span class="lbl" id="langl">Տուրի լեզուն</span>
+          <div class="lang" role="radiogroup" aria-labelledby="langl">
+            <label><input type="radio" name="lang" value="hy"><span>Հայերեն</span></label>
+            <label><input type="radio" name="lang" value="ru"><span>Русский</span></label>
+            <label><input type="radio" name="lang" value="en"><span>English</span></label>
+          </div><div class="ferr">Ընտրիր տուրի լեզուն</div></div>
         <label class="agree2"><input type="checkbox" id="agree"><span>Գիտեմ, որ զեղչը տրվում է միայն Ոսկե տոմսը ներկայացնելիս։ Ծանոթացել եմ պայմաններին և համաձայն եմ, որ իմ տվյալներն օգտագործվեն այս ակցիայի համար։</span></label>
         <div class="merr" id="merr" role="alert"></div>
         <button class="go dark" id="send">Հաստատել գրանցումը</button>
@@ -429,6 +442,10 @@ body.lock{overflow:hidden}
 
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbzelPwQEBRy1fbOfNcC-vDcQDu0OymVdyx173DTz-QMt-xyouxB0vLVEgb4MLtJKRnS/exec";
+/* ոչ աշխատանքային օրեր՝ գրանցումը փակ է (ներառյալ) */
+const CLOSED = [["2026-12-30","2027-01-06"]];
+const isClosed = d => { const k = iso(d); return CLOSED.some(([a,b]) => k >= a && k <= b); };
+const LANGS = { hy:"Հայերեն", ru:"Русский", en:"English" };
 const END = new Date(2027, 2, 31);           // վերջին օրը
 const HOURS = [10,11,12,13,14,15,16,17];     // ժամերը
 const CAP = 5;                               // առավելագույնը 5 գրանցում ժամին (ստուգվում է սերվերում)
@@ -489,7 +506,9 @@ function drawCal(){
   for (let d = 1; d <= days; d++){
     const dt = new Date(view.getFullYear(), view.getMonth(), d), b = document.createElement("button");
     b.textContent = d; b.type = "button"; b.setAttribute("aria-label", nice(dt));
-    b.disabled = dt < today || dt > END || !hoursFor(dt).length;
+    const closed = isClosed(dt);
+    b.disabled = dt < today || dt > END || closed || !hoursFor(dt).length;
+    if (closed) { b.classList.add("cl"); b.title = "Ամրոցը փակ է"; }
     if (DAY && dt.getTime() === DAY.getTime()) b.classList.add("sel");
     b.onclick = () => { DAY = dt; HOUR = null; drawCal(); drawSlots(); loadFull(dt); };
     g.appendChild(b);
@@ -514,6 +533,7 @@ drawCal(); drawSlots();
 $("n2").onclick = () => { $("sD").textContent = `${nice(DAY)} · ${HOUR}:00`; go(3); };
 
 /* step 3: details + send */
+document.querySelectorAll(".lang input").forEach(x => x.addEventListener("change", () => $("fg").classList.remove("bad")));
 [["first","ff"],["last","fl"],["phone","fp"]].forEach(([i,f]) => $(i).addEventListener("input", () => $(f).classList.remove("bad")));
 $("send").onclick = async () => {
   $("merr").textContent = "";
@@ -521,16 +541,20 @@ $("send").onclick = async () => {
   let ok = true;
   if (!first) { $("ff").classList.add("bad"); ok = false; }
   if (!last) { $("fl").classList.add("bad"); ok = false; }
+  const lang = (document.querySelector('.lang input:checked') || {}).value || "";
+  if (!lang) { $("fg").classList.add("bad"); ok = false; }
   if (phone.replace(/\D/g,"").length < 8) { $("perr").textContent = "Նշիր ճիշտ հեռախոսահամար"; $("fp").classList.add("bad"); ok = false; }
   if (!ok) return;
   if (!$("agree").checked) { $("merr").textContent = "Խնդրում ենք համաձայնել պայմաններին։"; return; }
   const b = $("send"); b.disabled = true; b.textContent = "Ուղարկվում է…";
   try {
     const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
-      body: JSON.stringify({ first, last, phone, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
+      body: JSON.stringify({ first, last, phone, lang, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
     const j = await r.json();
-    if (j.ok) { $("okC").textContent = "№ " + j.id; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00`; go(4); }
+    if (j.ok) { $("okC").textContent = "№ " + j.id; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00 · ${LANGS[lang]}`; go(4); }
     else if (j.error === "phone_used") { $("perr").textContent = "Այս համարով արդեն գրանցվել են։ Հարցերի դեպքում զանգիր՝ +374 99 55 09 70։"; $("fp").classList.add("bad"); }
+    else if (j.error === "closed") { DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); $("slerr").textContent = "Այդ օրը ամրոցը փակ է։ Ընտրիր այլ օր։"; }
+    else if (j.error === "lang") { $("fg").classList.add("bad"); }
     else if (j.error === "phone") { $("perr").textContent = "Նշիր ճիշտ հեռախոսահամար"; $("fp").classList.add("bad"); }
     else if (j.error === "date") { $("merr").textContent = "Ընտրված օրը կամ ժամը հասանելի չէ։ Ընտրիր ուրիշը։"; }
     else if (j.error === "full") { FULL.add(`${HOUR}:00`); FULL_FOR = iso(DAY); HOUR = null; drawSlots(); go(2);
@@ -541,6 +565,7 @@ $("send").onclick = async () => {
   b.disabled = false; b.textContent = "Հաստատել գրանցումը";
 };
 function reset(){ ["first","last","phone"].forEach(i => $(i).value = ""); $("agree").checked = false;
+  document.querySelectorAll(".lang input").forEach(x => x.checked = false);
   DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); }
 
 /* QR-ով եկողների համար պատուհանը բացվում է ինքնուրույն (?qr կամ #register) */
