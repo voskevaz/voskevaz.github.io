@@ -510,7 +510,7 @@ let FULL = new Set(), FULL_FOR = "";
 const $ = id => document.getElementById(id);
 
 /* hero photo: assets/castle.jpg — եթե կա, միանում է ավտոմատ */
-(() => { const src = "assets/castle.jpg", im = new Image();
+(() => { const src = "assets/castle-winter.jpg", im = new Image();
   im.onload = () => { const h = $("heroL"), hr = h.parentElement; hr.style.setProperty("--img", `url("${src}")`); h.classList.add("photo"); hr.classList.add("photo"); };
   im.src = src; })();
 
