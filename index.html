@@ -198,8 +198,23 @@ footer{background:var(--plum-2);color:rgba(243,231,211,.7);padding:70px var(--pa
 }
 
 /* hero photo */
-.hero-l.photo{position:relative;color:#f6ead6;background:#1d0d16 var(--img) 74% 45%/cover no-repeat;border-right:0}
-.hero-l.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(29,10,22,.9) 0%,rgba(29,10,22,.66) 55%,rgba(29,10,22,.3) 100%)}
+/* ամբողջ լայնությամբ նկար՝ շշի տակով */
+.hero.photo{position:relative;background:#1d0d16 var(--img) 50% 42%/cover no-repeat;isolation:isolate}
+.hero.photo:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(29,10,22,.86) 0%,rgba(29,10,22,.7) 34%,rgba(29,10,22,.28) 60%,rgba(29,10,22,.12) 100%),
+             linear-gradient(0deg,rgba(29,10,22,.55) 0%,rgba(29,10,22,0) 34%)}
+.hero-l.photo{position:relative;color:#f6ead6;background:none;border-right:0}
+.hero.photo .hero-r{background:radial-gradient(34% 40% at 50% 50%,rgba(255,236,206,.42),rgba(255,236,206,0) 70%)}
+.hero.photo .stage img{filter:drop-shadow(0 34px 34px rgba(20,8,14,.55))}
+.hero.photo .wine-cap b{color:#fbf1df;text-shadow:0 1px 12px rgba(20,8,14,.5)}
+.hero.photo .wine-cap span{color:rgba(246,234,214,.85)}
+.hero.photo .next{border-color:rgba(246,234,214,.75);background:rgba(29,10,22,.28);color:#f6ead6;backdrop-filter:blur(6px)}
+.hero.photo .next:hover{background:#f6ead6;color:var(--plum-2)}
+@media (max-width:900px){
+  .hero.photo{background-position:62% 50%}
+  .hero.photo:before{background:linear-gradient(180deg,rgba(29,10,22,.84) 0%,rgba(29,10,22,.7) 42%,rgba(29,10,22,.3) 68%,rgba(29,10,22,.6) 100%)}
+  .hero.photo .hero-l{border-bottom:0}
+}
 .hero-l.photo>*{position:relative}
 .hero-l.photo h1{color:#fbf1df} .hero-l.photo h1 em{color:var(--gold-l)} .hero-l.photo .sub{color:var(--gold-l)}
 .hero-l.photo .lead{color:rgba(246,234,214,.82)} .hero-l.photo .eyebrow{color:var(--gold-l)}
@@ -496,7 +511,7 @@ const $ = id => document.getElementById(id);
 
 /* hero photo: assets/castle.jpg — եթե կա, միանում է ավտոմատ */
 (() => { const src = "assets/castle.jpg", im = new Image();
-  im.onload = () => { const h = $("heroL"); h.style.setProperty("--img", `url("${src}")`); h.classList.add("photo"); };
+  im.onload = () => { const h = $("heroL"), hr = h.parentElement; hr.style.setProperty("--img", `url("${src}")`); h.classList.add("photo"); hr.classList.add("photo"); };
   im.src = src; })();
 
 /* reveal */
