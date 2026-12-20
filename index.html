@@ -684,8 +684,8 @@ document.querySelectorAll(".lsw button").forEach(b => b.addEventListener("click"
   if (!l) { try { l = localStorage.getItem("ot_lang"); } catch (_) {} }
   setLang(l || "hy", false); })();
 
-/* QR-ով եկողների համար պատուհանը բացվում է ինքնուրույն (?qr կամ #register) */
-if (new URLSearchParams(location.search).has("qr") || location.hash === "#register") openM();
+/* QR-ով եկողները (?qr) տեսնում են սովորական էջը։ Պատուհանը ինքնուրույն բացվում է միայն #register հղումով */
+if (location.hash === "#register") openM();
 </script>
 </body>
 </html>
