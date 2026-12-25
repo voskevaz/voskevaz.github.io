@@ -331,6 +331,23 @@ body.lock{overflow:hidden}
   .cta-in{align-items:flex-start}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1116548064756360');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1116548064756360&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -649,7 +666,7 @@ $("send").onclick = async () => {
     const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
       body: JSON.stringify({ first, last, phone, lang, date: iso(DAY), time: `${HOUR}:00`, ua: navigator.userAgent }) });
     const j = await r.json();
-    if (j.ok) { $("okC").textContent = "№ " + j.id; DONE = { d: DAY, h: HOUR, lang }; $("okD").textContent = `${nice(DAY)} · ${HOUR}:00 · ${LANGS[lang]}`; go(4); }
+    if (j.ok) { $("okC").textContent = "№ " + j.id; DONE = { d: DAY, h: HOUR, lang }; try { window.fbq && fbq("track", "Lead", { content_name: "Golden Ticket", tour_lang: lang }); } catch(e){} $("okD").textContent = `${nice(DAY)} · ${HOUR}:00 · ${LANGS[lang]}`; go(4); }
     else if (j.error === "phone_used") { $("perr").textContent = tr("used"); $("fp").classList.add("bad"); }
     else if (j.error === "closed") { DAY = null; HOUR = null; drawCal(); drawSlots(); go(2); $("slerr").textContent = tr("cday"); }
     else if (j.error === "lang") { $("fg").classList.add("bad"); }
